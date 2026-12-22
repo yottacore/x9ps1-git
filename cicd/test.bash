@@ -45,6 +45,10 @@ declare testBash="${X9PS1_TEST_BASH:-${BASH}}"
 export GIT_CONFIG_GLOBAL=/dev/null  GIT_CONFIG_NOSYSTEM=1
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE X9PS1_STANDARD
 
+## Plain unless a test says otherwise, so the fonts installed here don't matter.
+export X9PS1_STYLE=plain
+unset SSH_CONNECTION SSH_TTY WSL_DISTRO_NAME __x9ps1Git_HasArrow
+
 ## Scratch repos go under one folder this script makes, and removes on exit.
 declare scratchRoot=""
 
@@ -226,7 +230,7 @@ fMain_Test(){
 	local -r blockArrow=$'\xee\x82\xb0'
 	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' tracked blockArrow"
 	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' outside blockArrow"
-	fRunTest  equal  0  "X9PS1_STYLE= 'fCountShownSourced' tracked blockArrow"
+	fRunTest  equal  0  "X9PS1_STYLE=plain 'fCountShownSourced' tracked blockArrow"
 	fRunTest  equal  0  "X9PS1_STANDARD=1 X9PS1_STYLE=powerline 'fCountShownSourced' tracked blockArrow"
 	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' hostile hostileBranch"
 	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' hostile hostileRemote"
@@ -234,6 +238,25 @@ fMain_Test(){
 	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' tracked trackedUrl"
 	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' tracked aheadBehind"
 	fRunTest  equal  0  "X9PS1_STYLE=powerline 'fCountShownSourced' outside markYes"
+
+	####
+	#### With no style set, it's blocks only if a font here has the arrow. The fc-list is a stand-in that finds one or doesn't.
+	fEcho; fEcho ">>> TESTSECTION: Font check"; fEcho
+
+	local -r fontYes="${scratchRoot}/fontyes:${PATH}"  fontNo="${scratchRoot}/fontno:${PATH}"
+	mkdir "${scratchRoot}/fontyes" "${scratchRoot}/fontno"
+	printf '#!/bin/bash\n[[ "$1" == ":charset=e0b0" ]] && echo "Some Nerd Font"\n' > "${scratchRoot}/fontyes/fc-list"
+	printf '#!/bin/bash\n' > "${scratchRoot}/fontno/fc-list"
+	chmod +x "${scratchRoot}/fontyes/fc-list" "${scratchRoot}/fontno/fc-list"
+	fRunTest  equal  1  "TERM=xterm X9PS1_STYLE= PATH='${fontYes}' 'fCountShownSourced' tracked blockArrow"
+	fRunTest  equal  1  "TERM=xterm X9PS1_STYLE= PATH='${fontYes}' 'fCountShown' tracked blockArrow"
+	fRunTest  equal  0  "TERM=xterm X9PS1_STYLE= PATH='${fontNo}' 'fCountShownSourced' tracked blockArrow"
+	fRunTest  equal  0  "TERM=xterm X9PS1_STYLE= PATH='${fontNo}' 'fCountShown' tracked blockArrow"
+	fRunTest  equal  1  "TERM=xterm X9PS1_STYLE=powerline PATH='${fontNo}' 'fCountShownSourced' tracked blockArrow"
+	fRunTest  equal  0  "TERM=xterm X9PS1_STYLE=plain PATH='${fontYes}' 'fCountShownSourced' tracked blockArrow"
+	fRunTest  equal  0  "TERM=linux X9PS1_STYLE= PATH='${fontYes}' 'fCountShownSourced' tracked blockArrow"
+	fRunTest  equal  0  "TERM=xterm SSH_CONNECTION=x X9PS1_STYLE= PATH='${fontYes}' 'fCountShownSourced' tracked blockArrow"
+	fRunTest  equal  0  "TERM=xterm WSL_DISTRO_NAME=x X9PS1_STYLE= PATH='${fontYes}' 'fCountShownSourced' tracked blockArrow"
 
 	####
 	#### The day of the week is before the time, in both styles
@@ -249,6 +272,7 @@ fMain_Test(){
 
 	if strace -f -qq -o /dev/null true >/dev/null 2>&1; then
 		fRunTest  equal  0  "'fCountProcs' outside"
+		fRunTest  equal  0  "TERM=xterm X9PS1_STYLE= PATH='${fontYes}' 'fCountProcs' outside"  ## The font check runs once per shell
 		fRunTest  equal  2  "'fCountProcs' tracked/sub/deeper"
 		if [[ "${testBash}" == "${BASH}" ]]; then
 			fRunTest  equal  1  "'fCountProcs' outside oneliner"  ## The new bash alone
@@ -367,3 +391,4 @@ fEntryPoint | fPipe_LogAndShowPartialOutput
 ##		- 20260621 JC: Copied and updated from another project.
 ##		- 20261006 JC: Sourced form, finding the repository, and processes per prompt. X9PS1_TEST_BASH runs it all under another bash.
 ##		- 20261007 JC: The arrow on macOS.
+##		- 20261222 JC: The font check.
