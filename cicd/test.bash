@@ -236,6 +236,14 @@ fMain_Test(){
 	fRunTest  equal  0  "X9PS1_STYLE=powerline 'fCountShownSourced' outside markYes"
 
 	####
+	#### The day of the week is before the time, in both styles
+	fEcho; fEcho ">>> TESTSECTION: Day"; fEcho
+
+	local dayNow=""; dayNow="$(LC_ALL=C date +%a) "
+	fRunTest  equal  1  "LC_ALL=C.UTF-8 'fCountShownSourced' outside dayNow"
+	fRunTest  equal  1  "LC_ALL=C.UTF-8 X9PS1_STYLE=powerline 'fCountShownSourced' outside dayNow"
+
+	####
 	#### Processes per prompt: none outside a git working tree, and just the two git calls inside one
 	fEcho; fEcho ">>> TESTSECTION: Processes per prompt"; fEcho
 
