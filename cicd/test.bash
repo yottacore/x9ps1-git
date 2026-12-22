@@ -220,6 +220,22 @@ fMain_Test(){
 	fRunTest  equal  0  "OSTYPE=darwin23 'fCountShownSourced' outside macArrow"
 
 	####
+	#### The powerline style shows the same facts in blocks, and escapes names the same way
+	fEcho; fEcho ">>> TESTSECTION: Powerline"; fEcho
+
+	local -r blockArrow=$'\xee\x82\xb0'
+	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' tracked blockArrow"
+	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' outside blockArrow"
+	fRunTest  equal  0  "X9PS1_STYLE= 'fCountShownSourced' tracked blockArrow"
+	fRunTest  equal  0  "X9PS1_STANDARD=1 X9PS1_STYLE=powerline 'fCountShownSourced' tracked blockArrow"
+	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' hostile hostileBranch"
+	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' hostile hostileRemote"
+	fRunTest  equal  0  "'fCountRan' hostile"
+	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' tracked trackedUrl"
+	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' tracked aheadBehind"
+	fRunTest  equal  0  "X9PS1_STYLE=powerline 'fCountShownSourced' outside markYes"
+
+	####
 	#### Processes per prompt: none outside a git working tree, and just the two git calls inside one
 	fEcho; fEcho ">>> TESTSECTION: Processes per prompt"; fEcho
 
