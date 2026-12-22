@@ -94,6 +94,8 @@ The `tide` prompt for `fish` shell is fantastic for working with `git` on the co
 
 - Colors can be assigned to individual elements.
 
+- Set `X9PS1_STYLE=powerline` for colored blocks joined by arrows. The terminal has to draw the arrow (U+E0B0) itself, or use a font that has it, such as a [Nerd Font](https://www.nerdfonts.com/).
+
 - The hostname element is already nested in the analogue to a switch or case block, so that the hostname can be colored differently depending on the name. (In case this script is synced across multiple hosts.)
 
 - Want multiple configurations? Make multiple copies of the script, and edit each one.
