@@ -240,6 +240,14 @@ fMain_Test(){
 	fRunTest  equal  0  "X9PS1_STYLE=powerline 'fCountShownSourced' outside markYes"
 
 	####
+	#### A host's color is its block's background, from the 256 as well as the basic 8, and the path has its own
+	local -r orangeBlock=$'\e[0;30;48;5;215m'  redBlock=$'\e[0;97;41m'  orangeArrow=$'\e[0;38;5;215;48;5;67m'  orangePlain=$'\e[1;38;5;215m'
+	fRunTest  equal  1  "HOSTNAME=b23 X9PS1_STYLE=powerline 'fCountShownSourced' outside orangeBlock"
+	fRunTest  equal  1  "HOSTNAME=b23 X9PS1_STYLE=powerline 'fCountShownSourced' outside orangeArrow"
+	fRunTest  equal  1  "HOSTNAME=b23 X9PS1_STYLE=plain 'fCountShownSourced' outside orangePlain"
+	fRunTest  equal  1  "HOSTNAME=b16 X9PS1_STYLE=powerline 'fCountShownSourced' outside redBlock"
+
+	####
 	#### With no style set, it's blocks only if a font here has the arrow. The fc-list is a stand-in that finds one or doesn't.
 	fEcho; fEcho ">>> TESTSECTION: Font check"; fEcho
 
