@@ -241,7 +241,7 @@ fMain_Test(){
 
 	####
 	#### A host's color is its block's background, from the 256 as well as the basic 8, and the path has its own
-	local -r orangeBlock=$'\e[0;30;48;5;215m'  redBlock=$'\e[0;97;41m'  orangeArrow=$'\e[0;38;5;215;48;5;67m'  orangePlain=$'\e[1;38;5;215m'
+	local -r orangeBlock=$'\e[0;30;48;5;215m'  redBlock=$'\e[0;97;41m'  orangeArrow=$'\e[0;38;5;215;48;2;64;98;146m'  orangePlain=$'\e[1;38;5;215m'
 	fRunTest  equal  1  "HOSTNAME=b23 X9PS1_STYLE=powerline 'fCountShownSourced' outside orangeBlock"
 	fRunTest  equal  1  "HOSTNAME=b23 X9PS1_STYLE=powerline 'fCountShownSourced' outside orangeArrow"
 	fRunTest  equal  1  "HOSTNAME=b23 X9PS1_STYLE=plain 'fCountShownSourced' outside orangePlain"
