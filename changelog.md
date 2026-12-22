@@ -30,6 +30,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `X9PS1_STYLE=powerline` shows the prompt as colored blocks joined by arrows.
 
+- The day of the week is shown before the time.
+
 ### Changed
 
 - The script can be sourced from `.bashrc`, with `PROMPT_COMMAND='fX9ps1Git_SetPs1'`. Outside a git working tree the prompt then starts no process, where it used to start five, and inside one it runs git twice, where it started thirteen processes. The old one-liner still works, at one new bash per prompt.
