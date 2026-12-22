@@ -28,7 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- `X9PS1_STYLE=powerline` shows the prompt as colored blocks joined by arrows.
+- The prompt is shown as colored blocks joined by arrows if an installed font has the arrow. `X9PS1_STYLE` set to `powerline` or `plain` picks one without checking.
 
 - The day of the week is shown before the time.
 

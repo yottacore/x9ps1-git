@@ -94,7 +94,13 @@ The `tide` prompt for `fish` shell is fantastic for working with `git` on the co
 
 - Colors can be assigned to individual elements.
 
-- Set `X9PS1_STYLE=powerline` for colored blocks joined by arrows. The terminal has to draw the arrow (U+E0B0) itself, or use a font that has it, such as a [Nerd Font](https://www.nerdfonts.com/).
+- The prompt is drawn as colored blocks joined by arrows if an installed font has the arrow (U+E0B0), such as a [Nerd Font](https://www.nerdfonts.com/). Otherwise it's plain text.
+
+	- The check needs `fc-list`, which most Linux desktops have. Without it the prompt is plain.
+
+	- Over ssh and in WSL the terminal's fonts are on another system and can't be checked, so the prompt is plain there too.
+
+	- Set `X9PS1_STYLE` to `powerline` or `plain` to skip the check. Some terminals draw the arrow themselves and don't need a font for it.
 
 - The hostname element is already nested in the analogue to a switch or case block, so that the hostname can be colored differently depending on the name. (In case this script is synced across multiple hosts.)
 
@@ -120,6 +126,6 @@ PROMPT_COMMAND='fX9ps1Git_SetPs1'
 echo -e "\nsource x9ps1-git\nPROMPT_COMMAND='fX9ps1Git_SetPs1'\n" | tee -a ~/.bashrc
 ~~~
 
-Sourcing it only defines a few `fX9ps1Git_*` functions. Outside a git working tree the prompt starts no process at all, and inside one it runs git twice.
+Sourcing it only defines a few `fX9ps1Git_*` functions. Outside a git working tree the prompt starts no process at all, and inside one it runs git twice. The font check runs once per shell, at the first prompt.
 
 The older one-liner, ``PROMPT_COMMAND='PS1=`x9ps1-git`'``, still works. It starts a new bash for every prompt though.
