@@ -1,323 +1,348 @@
-[20261222-122034.8719]  
-[20261222-122034.8724]  Exe source ...: /mnt/zfs/zf10/0-0/users/collierjr/data/prs/dev/ai-no/github.com/jim-collier/x9ps1-git/github/bin/x9ps1-git
-[20261222-122034.8752]  
-[20261222-122034.8755]  [ >>> TESTSECTION: Names from git ]
-[20261222-122034.8767]  
-[20261222-122034.9326]  ✅ Passed: Test# 1 [Test mode: 'equal']
-[20261222-122034.9385]  Test command ...: 'fCountShown' hostile hostileBranch
-[20261222-122034.9404]  Expected value .: '1'
-[20261222-122034.9419]  Actual value ...: '1'
-[20261222-122034.9427]  
-[20261222-122034.9572]  ✅ Passed: Test# 2 [Test mode: 'equal']
-[20261222-122034.9621]  Test command ...: 'fCountShown' hostile hostileRemote
-[20261222-122034.9640]  Expected value .: '1'
-[20261222-122034.9654]  Actual value ...: '1'
-[20261222-122034.9661]  
-[20261222-122034.9662]  ✅ Passed: Test# 3 [Test mode: 'equal']
-[20261222-122034.9710]  Test command ...: 'fCountRan' hostile
-[20261222-122034.9725]  Expected value .: '0'
-[20261222-122034.9734]  Actual value ...: '0'
-[20261222-122034.9742]  
-[20261222-122034.9874]  ✅ Passed: Test# 4 [Test mode: 'equal']
-[20261222-122034.9923]  Test command ...: 'fCountShown' plain plainBranch
-[20261222-122034.9942]  Expected value .: '1'
-[20261222-122034.9950]  Actual value ...: '1'
-[20261222-122034.9958]  
-[20261222-122035.0085]  ✅ Passed: Test# 5 [Test mode: 'equal']
-[20261222-122035.0140]  Test command ...: 'fCountShown' plain plainRemote
-[20261222-122035.0159]  Expected value .: '1'
-[20261222-122035.0168]  Actual value ...: '1'
-[20261222-122035.0178]  
-[20261222-122035.0180]  [ >>> TESTSECTION: Git part ]
-[20261222-122035.0191]  
-[20261222-122035.1302]  ✅ Passed: Test# 6 [Test mode: 'equal']
-[20261222-122035.1353]  Test command ...: 'fCountShown' lone loneBranch
-[20261222-122035.1371]  Expected value .: '1'
-[20261222-122035.1380]  Actual value ...: '1'
-[20261222-122035.1388]  
-[20261222-122035.1627]  ✅ Passed: Test# 7 [Test mode: 'equal']
-[20261222-122035.1677]  Test command ...: 'fCountShown' tracked trackedUrl
-[20261222-122035.1704]  Expected value .: '1'
-[20261222-122035.1713]  Actual value ...: '1'
-[20261222-122035.1721]  
-[20261222-122035.1843]  ✅ Passed: Test# 8 [Test mode: 'equal']
-[20261222-122035.1895]  Test command ...: 'fCountShown' tracked aheadBehind
-[20261222-122035.1912]  Expected value .: '1'
-[20261222-122035.1919]  Actual value ...: '1'
-[20261222-122035.1927]  
-[20261222-122035.1928]  [ >>> TESTSECTION: Sourced ]
-[20261222-122035.1936]  
-[20261222-122035.2036]  ✅ Passed: Test# 9 [Test mode: 'equal']
-[20261222-122035.2085]  Test command ...: 'fCountShownSourced' hostile hostileBranch
-[20261222-122035.2105]  Expected value .: '1'
-[20261222-122035.2113]  Actual value ...: '1'
-[20261222-122035.2120]  
-[20261222-122035.2245]  ✅ Passed: Test# 10 [Test mode: 'equal']
-[20261222-122035.2303]  Test command ...: 'fCountShownSourced' hostile hostileRemote
-[20261222-122035.2323]  Expected value .: '1'
-[20261222-122035.2331]  Actual value ...: '1'
-[20261222-122035.2338]  
-[20261222-122035.2344]  ✅ Passed: Test# 11 [Test mode: 'equal']
-[20261222-122035.2420]  Test command ...: 'fCountRan' hostile
-[20261222-122035.2433]  Expected value .: '0'
-[20261222-122035.2440]  Actual value ...: '0'
-[20261222-122035.2448]  
-[20261222-122035.2579]  ✅ Passed: Test# 12 [Test mode: 'equal']
-[20261222-122035.2629]  Test command ...: 'fCountShownSourced' plain plainRemote
-[20261222-122035.2648]  Expected value .: '1'
-[20261222-122035.2656]  Actual value ...: '1'
-[20261222-122035.2662]  
-[20261222-122035.2828]  ✅ Passed: Test# 13 [Test mode: 'equal']
-[20261222-122035.2884]  Test command ...: 'fCountShownSourced' lone loneBranch
-[20261222-122035.2904]  Expected value .: '1'
-[20261222-122035.2912]  Actual value ...: '1'
-[20261222-122035.2919]  
-[20261222-122035.3164]  ✅ Passed: Test# 14 [Test mode: 'equal']
-[20261222-122035.3204]  Test command ...: 'fCountShownSourced' tracked trackedUrl
-[20261222-122035.3224]  Expected value .: '1'
-[20261222-122035.3232]  Actual value ...: '1'
-[20261222-122035.3240]  
-[20261222-122035.3354]  ✅ Passed: Test# 15 [Test mode: 'equal']
-[20261222-122035.3405]  Test command ...: 'fCountShownSourced' tracked aheadBehind
-[20261222-122035.3429]  Expected value .: '1'
-[20261222-122035.3438]  Actual value ...: '1'
-[20261222-122035.3446]  
-[20261222-122035.3447]  [ >>> TESTSECTION: Finding the repository ]
-[20261222-122035.3461]  
-[20261222-122035.3720]  ✅ Passed: Test# 16 [Test mode: 'equal']
-[20261222-122035.3778]  Test command ...: 'fCountShownSourced' tracked/sub/deeper trackedUrl
-[20261222-122035.3802]  Expected value .: '1'
-[20261222-122035.3811]  Actual value ...: '1'
-[20261222-122035.3819]  
-[20261222-122035.3946]  ✅ Passed: Test# 17 [Test mode: 'equal']
-[20261222-122035.4005]  Test command ...: 'fCountShownSourced' wt wtBranch
-[20261222-122035.4022]  Expected value .: '1'
-[20261222-122035.4031]  Actual value ...: '1'
-[20261222-122035.4038]  
-[20261222-122035.4161]  ✅ Passed: Test# 18 [Test mode: 'equal']
-[20261222-122035.4230]  Test command ...: 'fCountShownSourced' lonelink loneBranch
-[20261222-122035.4253]  Expected value .: '1'
-[20261222-122035.4262]  Actual value ...: '1'
-[20261222-122035.4271]  
-[20261222-122035.4401]  ✅ Passed: Test# 19 [Test mode: 'equal']
-[20261222-122035.4454]  Test command ...: '.git' 'fCountShownSourced' outside loneBranch
-[20261222-122035.4476]  Expected value .: '1'
-[20261222-122035.4485]  Actual value ...: '1'
-[20261222-122035.4492]  
-[20261222-122035.4554]  ✅ Passed: Test# 20 [Test mode: 'equal']
-[20261222-122035.4605]  Test command ...: 'fCountShownSourced' outside markYes
-[20261222-122035.4625]  Expected value .: '0'
-[20261222-122035.4633]  Actual value ...: '0'
-[20261222-122035.4640]  
-[20261222-122035.4711]  ✅ Passed: Test# 21 [Test mode: 'equal']
-[20261222-122035.4755]  Test command ...: 'fCountShownSourced' outside markNo
-[20261222-122035.4774]  Expected value .: '0'
-[20261222-122035.4782]  Actual value ...: '0'
-[20261222-122035.4790]  
-[20261222-122035.4850]  ✅ Passed: Test# 22 [Test mode: 'equal']
-[20261222-122035.4903]  Test command ...: 'fCountShownSourced' / markYes
-[20261222-122035.4925]  Expected value .: '0'
-[20261222-122035.4936]  Actual value ...: '0'
-[20261222-122035.4951]  
-[20261222-122035.5019]  ✅ Passed: Test# 23 [Test mode: 'equal']
-[20261222-122035.5073]  Test command ...: 'fCountShownSourced' / markNo
-[20261222-122035.5103]  Expected value .: '0'
-[20261222-122035.5112]  Actual value ...: '0'
-[20261222-122035.5120]  
-[20261222-122035.5123]  [ >>> TESTSECTION: Arrow ]
-[20261222-122035.5131]  
-[20261222-122035.5304]  ✅ Passed: Test# 24 [Test mode: 'equal']
-[20261222-122035.5364]  Test command ...: 'fCountShownSourced' tracked macArrow
-[20261222-122035.5390]  Expected value .: '1'
-[20261222-122035.5399]  Actual value ...: '1'
-[20261222-122035.5407]  
-[20261222-122035.5550]  ✅ Passed: Test# 25 [Test mode: 'equal']
-[20261222-122035.5602]  Test command ...: 'fCountShownSourced' tracked otherArrow
-[20261222-122035.5622]  Expected value .: '0'
-[20261222-122035.5630]  Actual value ...: '0'
-[20261222-122035.5638]  
-[20261222-122035.5762]  ✅ Passed: Test# 26 [Test mode: 'equal']
-[20261222-122035.5814]  Test command ...: 'fCountShown' tracked macArrow
-[20261222-122035.5831]  Expected value .: '1'
-[20261222-122035.5839]  Actual value ...: '1'
-[20261222-122035.5846]  
-[20261222-122035.6003]  ✅ Passed: Test# 27 [Test mode: 'equal']
-[20261222-122035.6066]  Test command ...: 'fCountShownSourced' tracked otherArrow
-[20261222-122035.6086]  Expected value .: '1'
-[20261222-122035.6094]  Actual value ...: '1'
-[20261222-122035.6102]  
-[20261222-122035.6232]  ✅ Passed: Test# 28 [Test mode: 'equal']
-[20261222-122035.6283]  Test command ...: 'fCountShownSourced' tracked macArrow
-[20261222-122035.6303]  Expected value .: '0'
-[20261222-122035.6312]  Actual value ...: '0'
-[20261222-122035.6320]  
-[20261222-122035.6392]  ✅ Passed: Test# 29 [Test mode: 'equal']
-[20261222-122035.6440]  Test command ...: 'fCountShownSourced' outside macArrow
-[20261222-122035.6460]  Expected value .: '0'
-[20261222-122035.6468]  Actual value ...: '0'
-[20261222-122035.6476]  
-[20261222-122035.6477]  [ >>> TESTSECTION: Powerline ]
-[20261222-122035.6487]  
-[20261222-122035.6607]  ✅ Passed: Test# 30 [Test mode: 'equal']
-[20261222-122035.6666]  Test command ...: 'fCountShownSourced' tracked blockArrow
-[20261222-122035.6688]  Expected value .: '1'
-[20261222-122035.6697]  Actual value ...: '1'
-[20261222-122035.6705]  
-[20261222-122035.6758]  ✅ Passed: Test# 31 [Test mode: 'equal']
-[20261222-122035.6808]  Test command ...: 'fCountShownSourced' outside blockArrow
-[20261222-122035.6829]  Expected value .: '1'
-[20261222-122035.6838]  Actual value ...: '1'
-[20261222-122035.6845]  
-[20261222-122035.7011]  ✅ Passed: Test# 32 [Test mode: 'equal']
-[20261222-122035.7067]  Test command ...: 'fCountShownSourced' tracked blockArrow
-[20261222-122035.7088]  Expected value .: '0'
-[20261222-122035.7097]  Actual value ...: '0'
-[20261222-122035.7105]  
-[20261222-122035.7184]  ✅ Passed: Test# 33 [Test mode: 'equal']
-[20261222-122035.7232]  Test command ...: 'fCountShownSourced' tracked blockArrow
-[20261222-122035.7254]  Expected value .: '0'
-[20261222-122035.7263]  Actual value ...: '0'
-[20261222-122035.7270]  
-[20261222-122035.7411]  ✅ Passed: Test# 34 [Test mode: 'equal']
-[20261222-122035.7500]  Test command ...: 'fCountShownSourced' hostile hostileBranch
-[20261222-122035.7523]  Expected value .: '1'
-[20261222-122035.7532]  Actual value ...: '1'
-[20261222-122035.7539]  
-[20261222-122035.7663]  ✅ Passed: Test# 35 [Test mode: 'equal']
-[20261222-122035.7712]  Test command ...: 'fCountShownSourced' hostile hostileRemote
-[20261222-122035.7734]  Expected value .: '1'
-[20261222-122035.7743]  Actual value ...: '1'
-[20261222-122035.7750]  
-[20261222-122035.7770]  ✅ Passed: Test# 36 [Test mode: 'equal']
-[20261222-122035.7836]  Test command ...: 'fCountRan' hostile
-[20261222-122035.7851]  Expected value .: '0'
-[20261222-122035.7860]  Actual value ...: '0'
-[20261222-122035.7868]  
-[20261222-122035.8033]  ✅ Passed: Test# 37 [Test mode: 'equal']
-[20261222-122035.8082]  Test command ...: 'fCountShownSourced' tracked trackedUrl
-[20261222-122035.8103]  Expected value .: '1'
-[20261222-122035.8111]  Actual value ...: '1'
-[20261222-122035.8119]  
-[20261222-122035.8273]  ✅ Passed: Test# 38 [Test mode: 'equal']
-[20261222-122035.8328]  Test command ...: 'fCountShownSourced' tracked aheadBehind
-[20261222-122035.8355]  Expected value .: '1'
-[20261222-122035.8364]  Actual value ...: '1'
-[20261222-122035.8371]  
-[20261222-122035.8451]  ✅ Passed: Test# 39 [Test mode: 'equal']
-[20261222-122035.8507]  Test command ...: 'fCountShownSourced' outside markYes
-[20261222-122035.8529]  Expected value .: '0'
-[20261222-122035.8541]  Actual value ...: '0'
-[20261222-122035.8549]  
-[20261222-122035.8631]  ✅ Passed: Test# 40 [Test mode: 'equal']
-[20261222-122035.8691]  Test command ...: 'fCountShownSourced' outside orangeBlock
-[20261222-122035.8709]  Expected value .: '1'
-[20261222-122035.8717]  Actual value ...: '1'
-[20261222-122035.8726]  
-[20261222-122035.8810]  ✅ Passed: Test# 41 [Test mode: 'equal']
-[20261222-122035.8861]  Test command ...: 'fCountShownSourced' outside orangeArrow
-[20261222-122035.8883]  Expected value .: '1'
-[20261222-122035.8891]  Actual value ...: '1'
-[20261222-122035.8902]  
-[20261222-122035.8976]  ✅ Passed: Test# 42 [Test mode: 'equal']
-[20261222-122035.9050]  Test command ...: 'fCountShownSourced' outside orangePlain
-[20261222-122035.9072]  Expected value .: '1'
-[20261222-122035.9080]  Actual value ...: '1'
-[20261222-122035.9088]  
-[20261222-122035.9161]  ✅ Passed: Test# 43 [Test mode: 'equal']
-[20261222-122035.9252]  Test command ...: 'fCountShownSourced' outside redBlock
-[20261222-122035.9273]  Expected value .: '1'
-[20261222-122035.9302]  Actual value ...: '1'
-[20261222-122035.9313]  
-[20261222-122035.9315]  [ >>> TESTSECTION: Font check ]
-[20261222-122035.9325]  
-[20261222-122035.9518]  ✅ Passed: Test# 44 [Test mode: 'equal']
-[20261222-122035.9671]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
-[20261222-122035.9694]  Expected value .: '1'
-[20261222-122035.9702]  Actual value ...: '1'
-[20261222-122035.9709]  
-[20261222-122035.9857]  ✅ Passed: Test# 45 [Test mode: 'equal']
-[20261222-122036.0018]  Test command ...: 'sbin' 'fCountShown' tracked blockArrow
-[20261222-122036.0039]  Expected value .: '1'
-[20261222-122036.0048]  Actual value ...: '1'
-[20261222-122036.0056]  
-[20261222-122036.0196]  ✅ Passed: Test# 46 [Test mode: 'equal']
-[20261222-122036.0372]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
-[20261222-122036.0394]  Expected value .: '0'
-[20261222-122036.0403]  Actual value ...: '0'
-[20261222-122036.0411]  
-[20261222-122036.0569]  ✅ Passed: Test# 47 [Test mode: 'equal']
-[20261222-122036.0753]  Test command ...: 'sbin' 'fCountShown' tracked blockArrow
-[20261222-122036.0774]  Expected value .: '0'
-[20261222-122036.0786]  Actual value ...: '0'
-[20261222-122036.0794]  
-[20261222-122036.0947]  ✅ Passed: Test# 48 [Test mode: 'equal']
-[20261222-122036.1108]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
-[20261222-122036.1132]  Expected value .: '1'
-[20261222-122036.1141]  Actual value ...: '1'
-[20261222-122036.1149]  
-[20261222-122036.1282]  ✅ Passed: Test# 49 [Test mode: 'equal']
-[20261222-122036.1452]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
-[20261222-122036.1473]  Expected value .: '0'
-[20261222-122036.1483]  Actual value ...: '0'
-[20261222-122036.1490]  
-[20261222-122036.1631]  ✅ Passed: Test# 50 [Test mode: 'equal']
-[20261222-122036.1803]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
-[20261222-122036.1825]  Expected value .: '0'
-[20261222-122036.1834]  Actual value ...: '0'
-[20261222-122036.1841]  
-[20261222-122036.1989]  ✅ Passed: Test# 51 [Test mode: 'equal']
-[20261222-122036.2150]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
-[20261222-122036.2174]  Expected value .: '0'
-[20261222-122036.2185]  Actual value ...: '0'
-[20261222-122036.2193]  
-[20261222-122036.2315]  ✅ Passed: Test# 52 [Test mode: 'equal']
-[20261222-122036.2471]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
-[20261222-122036.2504]  Expected value .: '0'
-[20261222-122036.2517]  Actual value ...: '0'
-[20261222-122036.2526]  
-[20261222-122036.2529]  [ >>> TESTSECTION: Day ]
-[20261222-122036.2541]  
-[20261222-122036.2580]  ✅ Passed: Test# 53 [Test mode: 'equal']
-[20261222-122036.2628]  Test command ...: 'fCountShownSourced' outside dayNow
-[20261222-122036.2652]  Expected value .: '1'
-[20261222-122036.2662]  Actual value ...: '1'
-[20261222-122036.2670]  
-[20261222-122036.2722]  ✅ Passed: Test# 54 [Test mode: 'equal']
-[20261222-122036.2775]  Test command ...: 'fCountShownSourced' outside dayNow
-[20261222-122036.2795]  Expected value .: '1'
-[20261222-122036.2804]  Actual value ...: '1'
-[20261222-122036.2813]  
-[20261222-122036.2814]  [ >>> TESTSECTION: Processes per prompt ]
-[20261222-122036.2828]  
-[20261222-122036.5674]  ✅ Passed: Test# 55 [Test mode: 'equal']
-[20261222-122036.5715]  Test command ...: 'fCountProcs' outside
-[20261222-122036.5731]  Expected value .: '0'
-[20261222-122036.5739]  Actual value ...: '0'
-[20261222-122036.5747]  
-[20261222-122036.8813]  ✅ Passed: Test# 56 [Test mode: 'equal']
-[20261222-122036.8970]  Test command ...: 'sbin' 'fCountProcs' outside
-[20261222-122036.8987]  Expected value .: '0'
-[20261222-122036.8996]  Actual value ...: '0'
-[20261222-122036.9005]  
-[20261222-122037.4838]  ✅ Passed: Test# 57 [Test mode: 'equal']
-[20261222-122037.4882]  Test command ...: 'fCountProcs' tracked/sub/deeper
-[20261222-122037.4901]  Expected value .: '2'
-[20261222-122037.4909]  Actual value ...: '2'
-[20261222-122037.4917]  
-[20261222-122037.8802]  ✅ Passed: Test# 58 [Test mode: 'equal']
-[20261222-122037.8836]  Test command ...: 'fCountProcs' outside oneliner
-[20261222-122037.8853]  Expected value .: '1'
-[20261222-122037.8861]  Actual value ...: '1'
-[20261222-122037.8869]  
-[20261222-122038.4999]  ✅ Passed: Test# 59 [Test mode: 'equal']
-[20261222-122038.5043]  Test command ...: 'fCountProcs' tracked/sub/deeper oneliner
-[20261222-122038.5062]  Expected value .: '3'
-[20261222-122038.5070]  Actual value ...: '3'
-[20261222-122038.5078]  
-[20261222-122038.5079]  Results:
-[20261222-122038.5083]  Total tests .........: 59
-[20261222-122038.5089]  Passed ..............: 59
-[20261222-122038.5095]  Failed ..............: 0
-[20261222-122038.5101]  Expected errors .....: 0
-[20261222-122038.5107]  Unexpected errors ...: 0
-[20261222-122038.5113]  
+[20261222-230626.9708]  
+[20261222-230626.9710]  Exe source ...: /mnt/zfs/zf10/0-0/users/collierjr/data/prs/dev/ai-no/github.com/jim-collier/x9ps1-git/github/bin/x9ps1-git
+[20261222-230626.9728]  
+[20261222-230626.9728]  [ >>> TESTSECTION: Names from git ]
+[20261222-230626.9736]  
+[20261222-230627.0007]  ✅ Passed: Test# 1 [Test mode: 'equal']
+[20261222-230627.0033]  Test command ...: 'fCountShown' hostile hostileBranch
+[20261222-230627.0045]  Expected value .: '1'
+[20261222-230627.0050]  Actual value ...: '1'
+[20261222-230627.0055]  
+[20261222-230627.0129]  ✅ Passed: Test# 2 [Test mode: 'equal']
+[20261222-230627.0153]  Test command ...: 'fCountShown' hostile hostileRemote
+[20261222-230627.0165]  Expected value .: '1'
+[20261222-230627.0170]  Actual value ...: '1'
+[20261222-230627.0175]  
+[20261222-230627.0175]  ✅ Passed: Test# 3 [Test mode: 'equal']
+[20261222-230627.0201]  Test command ...: 'fCountRan' hostile
+[20261222-230627.0210]  Expected value .: '0'
+[20261222-230627.0215]  Actual value ...: '0'
+[20261222-230627.0220]  
+[20261222-230627.0302]  ✅ Passed: Test# 4 [Test mode: 'equal']
+[20261222-230627.0329]  Test command ...: 'fCountShown' plain plainBranch
+[20261222-230627.0340]  Expected value .: '1'
+[20261222-230627.0345]  Actual value ...: '1'
+[20261222-230627.0350]  
+[20261222-230627.0429]  ✅ Passed: Test# 5 [Test mode: 'equal']
+[20261222-230627.0454]  Test command ...: 'fCountShown' plain plainRemote
+[20261222-230627.0466]  Expected value .: '1'
+[20261222-230627.0471]  Actual value ...: '1'
+[20261222-230627.0476]  
+[20261222-230627.0477]  [ >>> TESTSECTION: Git part ]
+[20261222-230627.0484]  
+[20261222-230627.1037]  ✅ Passed: Test# 6 [Test mode: 'equal']
+[20261222-230627.1065]  Test command ...: 'fCountShown' lone loneBranch
+[20261222-230627.1076]  Expected value .: '1'
+[20261222-230627.1081]  Actual value ...: '1'
+[20261222-230627.1087]  
+[20261222-230627.1162]  ✅ Passed: Test# 7 [Test mode: 'equal']
+[20261222-230627.1190]  Test command ...: 'fCountShown' tracked trackedUrl
+[20261222-230627.1202]  Expected value .: '1'
+[20261222-230627.1207]  Actual value ...: '1'
+[20261222-230627.1212]  
+[20261222-230627.1288]  ✅ Passed: Test# 8 [Test mode: 'equal']
+[20261222-230627.1312]  Test command ...: 'fCountShown' tracked aheadBehind
+[20261222-230627.1324]  Expected value .: '1'
+[20261222-230627.1329]  Actual value ...: '1'
+[20261222-230627.1334]  
+[20261222-230627.1334]  [ >>> TESTSECTION: Sourced ]
+[20261222-230627.1341]  
+[20261222-230627.1422]  ✅ Passed: Test# 9 [Test mode: 'equal']
+[20261222-230627.1449]  Test command ...: 'fCountShownSourced' hostile hostileBranch
+[20261222-230627.1463]  Expected value .: '1'
+[20261222-230627.1468]  Actual value ...: '1'
+[20261222-230627.1473]  
+[20261222-230627.1556]  ✅ Passed: Test# 10 [Test mode: 'equal']
+[20261222-230627.1578]  Test command ...: 'fCountShownSourced' hostile hostileRemote
+[20261222-230627.1592]  Expected value .: '1'
+[20261222-230627.1597]  Actual value ...: '1'
+[20261222-230627.1602]  
+[20261222-230627.1604]  ✅ Passed: Test# 11 [Test mode: 'equal']
+[20261222-230627.1625]  Test command ...: 'fCountRan' hostile
+[20261222-230627.1634]  Expected value .: '0'
+[20261222-230627.1639]  Actual value ...: '0'
+[20261222-230627.1644]  
+[20261222-230627.1731]  ✅ Passed: Test# 12 [Test mode: 'equal']
+[20261222-230627.1760]  Test command ...: 'fCountShownSourced' plain plainRemote
+[20261222-230627.1779]  Expected value .: '1'
+[20261222-230627.1787]  Actual value ...: '1'
+[20261222-230627.1794]  
+[20261222-230627.1858]  ✅ Passed: Test# 13 [Test mode: 'equal']
+[20261222-230627.1885]  Test command ...: 'fCountShownSourced' lone loneBranch
+[20261222-230627.1897]  Expected value .: '1'
+[20261222-230627.1903]  Actual value ...: '1'
+[20261222-230627.1908]  
+[20261222-230627.1988]  ✅ Passed: Test# 14 [Test mode: 'equal']
+[20261222-230627.2015]  Test command ...: 'fCountShownSourced' tracked trackedUrl
+[20261222-230627.2027]  Expected value .: '1'
+[20261222-230627.2032]  Actual value ...: '1'
+[20261222-230627.2037]  
+[20261222-230627.2123]  ✅ Passed: Test# 15 [Test mode: 'equal']
+[20261222-230627.2149]  Test command ...: 'fCountShownSourced' tracked aheadBehind
+[20261222-230627.2162]  Expected value .: '1'
+[20261222-230627.2167]  Actual value ...: '1'
+[20261222-230627.2172]  
+[20261222-230627.2173]  [ >>> TESTSECTION: Finding the repository ]
+[20261222-230627.2182]  
+[20261222-230627.2320]  ✅ Passed: Test# 16 [Test mode: 'equal']
+[20261222-230627.2345]  Test command ...: 'fCountShownSourced' tracked/sub/deeper trackedUrl
+[20261222-230627.2360]  Expected value .: '1'
+[20261222-230627.2365]  Actual value ...: '1'
+[20261222-230627.2370]  
+[20261222-230627.2451]  ✅ Passed: Test# 17 [Test mode: 'equal']
+[20261222-230627.2478]  Test command ...: 'fCountShownSourced' wt wtBranch
+[20261222-230627.2490]  Expected value .: '1'
+[20261222-230627.2495]  Actual value ...: '1'
+[20261222-230627.2500]  
+[20261222-230627.2580]  ✅ Passed: Test# 18 [Test mode: 'equal']
+[20261222-230627.2607]  Test command ...: 'fCountShownSourced' lonelink loneBranch
+[20261222-230627.2620]  Expected value .: '1'
+[20261222-230627.2626]  Actual value ...: '1'
+[20261222-230627.2632]  
+[20261222-230627.2705]  ✅ Passed: Test# 19 [Test mode: 'equal']
+[20261222-230627.2734]  Test command ...: '.git' 'fCountShownSourced' outside loneBranch
+[20261222-230627.2749]  Expected value .: '1'
+[20261222-230627.2754]  Actual value ...: '1'
+[20261222-230627.2759]  
+[20261222-230627.2795]  ✅ Passed: Test# 20 [Test mode: 'equal']
+[20261222-230627.2822]  Test command ...: 'fCountShownSourced' outside markYes
+[20261222-230627.2834]  Expected value .: '0'
+[20261222-230627.2839]  Actual value ...: '0'
+[20261222-230627.2844]  
+[20261222-230627.2883]  ✅ Passed: Test# 21 [Test mode: 'equal']
+[20261222-230627.2913]  Test command ...: 'fCountShownSourced' outside markNo
+[20261222-230627.2926]  Expected value .: '0'
+[20261222-230627.2931]  Actual value ...: '0'
+[20261222-230627.2936]  
+[20261222-230627.2972]  ✅ Passed: Test# 22 [Test mode: 'equal']
+[20261222-230627.3002]  Test command ...: 'fCountShownSourced' / markYes
+[20261222-230627.3012]  Expected value .: '0'
+[20261222-230627.3018]  Actual value ...: '0'
+[20261222-230627.3024]  
+[20261222-230627.3061]  ✅ Passed: Test# 23 [Test mode: 'equal']
+[20261222-230627.3088]  Test command ...: 'fCountShownSourced' / markNo
+[20261222-230627.3099]  Expected value .: '0'
+[20261222-230627.3104]  Actual value ...: '0'
+[20261222-230627.3109]  
+[20261222-230627.3109]  [ >>> TESTSECTION: Arrow ]
+[20261222-230627.3115]  
+[20261222-230627.3188]  ✅ Passed: Test# 24 [Test mode: 'equal']
+[20261222-230627.3214]  Test command ...: 'fCountShownSourced' tracked macArrow
+[20261222-230627.3227]  Expected value .: '1'
+[20261222-230627.3232]  Actual value ...: '1'
+[20261222-230627.3238]  
+[20261222-230627.3339]  ✅ Passed: Test# 25 [Test mode: 'equal']
+[20261222-230627.3369]  Test command ...: 'fCountShownSourced' tracked otherArrow
+[20261222-230627.3382]  Expected value .: '0'
+[20261222-230627.3388]  Actual value ...: '0'
+[20261222-230627.3392]  
+[20261222-230627.3468]  ✅ Passed: Test# 26 [Test mode: 'equal']
+[20261222-230627.3492]  Test command ...: 'fCountShown' tracked macArrow
+[20261222-230627.3504]  Expected value .: '1'
+[20261222-230627.3509]  Actual value ...: '1'
+[20261222-230627.3514]  
+[20261222-230627.3597]  ✅ Passed: Test# 27 [Test mode: 'equal']
+[20261222-230627.3627]  Test command ...: 'fCountShownSourced' tracked otherArrow
+[20261222-230627.3640]  Expected value .: '1'
+[20261222-230627.3646]  Actual value ...: '1'
+[20261222-230627.3651]  
+[20261222-230627.3728]  ✅ Passed: Test# 28 [Test mode: 'equal']
+[20261222-230627.3752]  Test command ...: 'fCountShownSourced' tracked macArrow
+[20261222-230627.3766]  Expected value .: '0'
+[20261222-230627.3771]  Actual value ...: '0'
+[20261222-230627.3776]  
+[20261222-230627.3809]  ✅ Passed: Test# 29 [Test mode: 'equal']
+[20261222-230627.3838]  Test command ...: 'fCountShownSourced' outside macArrow
+[20261222-230627.3850]  Expected value .: '0'
+[20261222-230627.3856]  Actual value ...: '0'
+[20261222-230627.3860]  
+[20261222-230627.3861]  [ >>> TESTSECTION: Powerline ]
+[20261222-230627.3868]  
+[20261222-230627.3953]  ✅ Passed: Test# 30 [Test mode: 'equal']
+[20261222-230627.3978]  Test command ...: 'fCountShownSourced' tracked blockArrow
+[20261222-230627.3994]  Expected value .: '1'
+[20261222-230627.4000]  Actual value ...: '1'
+[20261222-230627.4005]  
+[20261222-230627.4041]  ✅ Passed: Test# 31 [Test mode: 'equal']
+[20261222-230627.4069]  Test command ...: 'fCountShownSourced' outside blockArrow
+[20261222-230627.4082]  Expected value .: '1'
+[20261222-230627.4088]  Actual value ...: '1'
+[20261222-230627.4094]  
+[20261222-230627.4189]  ✅ Passed: Test# 32 [Test mode: 'equal']
+[20261222-230627.4218]  Test command ...: 'fCountShownSourced' tracked blockArrow
+[20261222-230627.4231]  Expected value .: '0'
+[20261222-230627.4236]  Actual value ...: '0'
+[20261222-230627.4240]  
+[20261222-230627.4277]  ✅ Passed: Test# 33 [Test mode: 'equal']
+[20261222-230627.4305]  Test command ...: 'fCountShownSourced' tracked blockArrow
+[20261222-230627.4318]  Expected value .: '0'
+[20261222-230627.4324]  Actual value ...: '0'
+[20261222-230627.4330]  
+[20261222-230627.4407]  ✅ Passed: Test# 34 [Test mode: 'equal']
+[20261222-230627.4435]  Test command ...: 'fCountShownSourced' hostile hostileBranch
+[20261222-230627.4449]  Expected value .: '1'
+[20261222-230627.4454]  Actual value ...: '1'
+[20261222-230627.4458]  
+[20261222-230627.4548]  ✅ Passed: Test# 35 [Test mode: 'equal']
+[20261222-230627.4578]  Test command ...: 'fCountShownSourced' hostile hostileRemote
+[20261222-230627.4591]  Expected value .: '1'
+[20261222-230627.4596]  Actual value ...: '1'
+[20261222-230627.4601]  
+[20261222-230627.4603]  ✅ Passed: Test# 36 [Test mode: 'equal']
+[20261222-230627.4627]  Test command ...: 'fCountRan' hostile
+[20261222-230627.4636]  Expected value .: '0'
+[20261222-230627.4641]  Actual value ...: '0'
+[20261222-230627.4646]  
+[20261222-230627.4735]  ✅ Passed: Test# 37 [Test mode: 'equal']
+[20261222-230627.4765]  Test command ...: 'fCountShownSourced' tracked trackedUrl
+[20261222-230627.4778]  Expected value .: '1'
+[20261222-230627.4849]  Actual value ...: '1'
+[20261222-230627.4855]  
+[20261222-230627.4883]  ✅ Passed: Test# 38 [Test mode: 'equal']
+[20261222-230627.4910]  Test command ...: 'fCountShownSourced' tracked aheadBehind
+[20261222-230627.4923]  Expected value .: '1'
+[20261222-230627.4928]  Actual value ...: '1'
+[20261222-230627.4933]  
+[20261222-230627.4972]  ✅ Passed: Test# 39 [Test mode: 'equal']
+[20261222-230627.4997]  Test command ...: 'fCountShownSourced' outside markYes
+[20261222-230627.5010]  Expected value .: '0'
+[20261222-230627.5015]  Actual value ...: '0'
+[20261222-230627.5020]  
+[20261222-230627.5059]  ✅ Passed: Test# 40 [Test mode: 'equal']
+[20261222-230627.5087]  Test command ...: 'fCountShownSourced' outside orangeBlock
+[20261222-230627.5099]  Expected value .: '1'
+[20261222-230627.5104]  Actual value ...: '1'
+[20261222-230627.5109]  
+[20261222-230627.5143]  ✅ Passed: Test# 41 [Test mode: 'equal']
+[20261222-230627.5171]  Test command ...: 'fCountShownSourced' outside orangeArrow
+[20261222-230627.5184]  Expected value .: '1'
+[20261222-230627.5189]  Actual value ...: '1'
+[20261222-230627.5195]  
+[20261222-230627.5233]  ✅ Passed: Test# 42 [Test mode: 'equal']
+[20261222-230627.5262]  Test command ...: 'fCountShownSourced' outside orangePlain
+[20261222-230627.5275]  Expected value .: '1'
+[20261222-230627.5280]  Actual value ...: '1'
+[20261222-230627.5286]  
+[20261222-230627.5319]  ✅ Passed: Test# 43 [Test mode: 'equal']
+[20261222-230627.5345]  Test command ...: 'fCountShownSourced' outside redBlock
+[20261222-230627.5357]  Expected value .: '1'
+[20261222-230627.5363]  Actual value ...: '1'
+[20261222-230627.5368]  
+[20261222-230627.5406]  ✅ Passed: Test# 44 [Test mode: 'equal']
+[20261222-230627.5433]  Test command ...: 'fCountShownSourced' outside tealBlock
+[20261222-230627.5446]  Expected value .: '1'
+[20261222-230627.5451]  Actual value ...: '1'
+[20261222-230627.5456]  
+[20261222-230627.5494]  ✅ Passed: Test# 45 [Test mode: 'equal']
+[20261222-230627.5518]  Test command ...: 'fCountShownSourced' outside pathBlock
+[20261222-230627.5531]  Expected value .: '1'
+[20261222-230627.5536]  Actual value ...: '1'
+[20261222-230627.5541]  
+[20261222-230627.5627]  ✅ Passed: Test# 46 [Test mode: 'equal']
+[20261222-230627.5653]  Test command ...: 'fCountShownSourced' tracked cleanBlock
+[20261222-230627.5667]  Expected value .: '1'
+[20261222-230627.5672]  Actual value ...: '1'
+[20261222-230627.5677]  
+[20261222-230627.5767]  ✅ Passed: Test# 47 [Test mode: 'equal']
+[20261222-230627.5794]  Test command ...: 'fCountShownSourced' tracked dirtyBlock
+[20261222-230627.5807]  Expected value .: '0'
+[20261222-230627.5812]  Actual value ...: '0'
+[20261222-230627.5817]  
+[20261222-230627.5898]  ✅ Passed: Test# 48 [Test mode: 'equal']
+[20261222-230627.5924]  Test command ...: 'fCountShownSourced' messy dirtyBlock
+[20261222-230627.5936]  Expected value .: '1'
+[20261222-230627.5941]  Actual value ...: '1'
+[20261222-230627.5945]  
+[20261222-230627.5946]  [ >>> TESTSECTION: Font check ]
+[20261222-230627.5953]  
+[20261222-230627.6062]  ✅ Passed: Test# 49 [Test mode: 'equal']
+[20261222-230627.6142]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
+[20261222-230627.6156]  Expected value .: '1'
+[20261222-230627.6162]  Actual value ...: '1'
+[20261222-230627.6167]  
+[20261222-230627.6271]  ✅ Passed: Test# 50 [Test mode: 'equal']
+[20261222-230627.6353]  Test command ...: 'sbin' 'fCountShown' tracked blockArrow
+[20261222-230627.6366]  Expected value .: '1'
+[20261222-230627.6372]  Actual value ...: '1'
+[20261222-230627.6377]  
+[20261222-230627.6476]  ✅ Passed: Test# 51 [Test mode: 'equal']
+[20261222-230627.6557]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
+[20261222-230627.6571]  Expected value .: '0'
+[20261222-230627.6576]  Actual value ...: '0'
+[20261222-230627.6581]  
+[20261222-230627.6679]  ✅ Passed: Test# 52 [Test mode: 'equal']
+[20261222-230627.6762]  Test command ...: 'sbin' 'fCountShown' tracked blockArrow
+[20261222-230627.6775]  Expected value .: '0'
+[20261222-230627.6780]  Actual value ...: '0'
+[20261222-230627.6786]  
+[20261222-230627.6877]  ✅ Passed: Test# 53 [Test mode: 'equal']
+[20261222-230627.6960]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
+[20261222-230627.6974]  Expected value .: '1'
+[20261222-230627.6979]  Actual value ...: '1'
+[20261222-230627.6984]  
+[20261222-230627.7063]  ✅ Passed: Test# 54 [Test mode: 'equal']
+[20261222-230627.7148]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
+[20261222-230627.7163]  Expected value .: '0'
+[20261222-230627.7169]  Actual value ...: '0'
+[20261222-230627.7175]  
+[20261222-230627.7257]  ✅ Passed: Test# 55 [Test mode: 'equal']
+[20261222-230627.7340]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
+[20261222-230627.7355]  Expected value .: '0'
+[20261222-230627.7360]  Actual value ...: '0'
+[20261222-230627.7365]  
+[20261222-230627.7443]  ✅ Passed: Test# 56 [Test mode: 'equal']
+[20261222-230627.7528]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
+[20261222-230627.7541]  Expected value .: '0'
+[20261222-230627.7546]  Actual value ...: '0'
+[20261222-230627.7551]  
+[20261222-230627.7626]  ✅ Passed: Test# 57 [Test mode: 'equal']
+[20261222-230627.7707]  Test command ...: 'sbin' 'fCountShownSourced' tracked blockArrow
+[20261222-230627.7721]  Expected value .: '0'
+[20261222-230627.7727]  Actual value ...: '0'
+[20261222-230627.7731]  
+[20261222-230627.7732]  [ >>> TESTSECTION: Day ]
+[20261222-230627.7738]  
+[20261222-230627.7772]  ✅ Passed: Test# 58 [Test mode: 'equal']
+[20261222-230627.7797]  Test command ...: 'fCountShownSourced' outside dayNow
+[20261222-230627.7809]  Expected value .: '1'
+[20261222-230627.7814]  Actual value ...: '1'
+[20261222-230627.7818]  
+[20261222-230627.7859]  ✅ Passed: Test# 59 [Test mode: 'equal']
+[20261222-230627.7884]  Test command ...: 'fCountShownSourced' outside dayNow
+[20261222-230627.7896]  Expected value .: '1'
+[20261222-230627.7901]  Actual value ...: '1'
+[20261222-230627.7906]  
+[20261222-230627.7907]  [ >>> TESTSECTION: Processes per prompt ]
+[20261222-230627.7916]  
+[20261222-230628.0090]  ✅ Passed: Test# 60 [Test mode: 'equal']
+[20261222-230628.0115]  Test command ...: 'fCountProcs' outside
+[20261222-230628.0124]  Expected value .: '0'
+[20261222-230628.0129]  Actual value ...: '0'
+[20261222-230628.0134]  
+[20261222-230628.2367]  ✅ Passed: Test# 61 [Test mode: 'equal']
+[20261222-230628.2459]  Test command ...: 'sbin' 'fCountProcs' outside
+[20261222-230628.2474]  Expected value .: '0'
+[20261222-230628.2482]  Actual value ...: '0'
+[20261222-230628.2488]  
+[20261222-230628.6197]  ✅ Passed: Test# 62 [Test mode: 'equal']
+[20261222-230628.6227]  Test command ...: 'fCountProcs' tracked/sub/deeper
+[20261222-230628.6239]  Expected value .: '2'
+[20261222-230628.6244]  Actual value ...: '2'
+[20261222-230628.6249]  
+[20261222-230628.8431]  ✅ Passed: Test# 63 [Test mode: 'equal']
+[20261222-230628.8458]  Test command ...: 'fCountProcs' outside oneliner
+[20261222-230628.8469]  Expected value .: '1'
+[20261222-230628.8474]  Actual value ...: '1'
+[20261222-230628.8479]  
+[20261222-230629.4275]  ✅ Passed: Test# 64 [Test mode: 'equal']
+[20261222-230629.4312]  Test command ...: 'fCountProcs' tracked/sub/deeper oneliner
+[20261222-230629.4332]  Expected value .: '3'
+[20261222-230629.4342]  Actual value ...: '3'
+[20261222-230629.4350]  
+[20261222-230629.4351]  Results:
+[20261222-230629.4355]  Total tests .........: 64
+[20261222-230629.4365]  Passed ..............: 64
+[20261222-230629.4374]  Failed ..............: 0
+[20261222-230629.4384]  Expected errors .....: 0
+[20261222-230629.4393]  Unexpected errors ...: 0
+[20261222-230629.4402]  

@@ -158,6 +158,8 @@ fMain_Test(){
 	local -r plainRemote="github.com:someone/plain.git"  ## Shown without the part up to '@'
 	fMakeRepo  hostile  "${hostileBranch}"  "${hostileRemote}"
 	fMakeRepo  plain    "${plainBranch}"    "git@${plainRemote}"
+	fMakeRepo  messy    main                "git@${plainRemote}"
+	touch "${scratchRoot}/messy/new"
 
 	fRunTest  equal  1  "'fCountShown' hostile hostileBranch"
 	fRunTest  equal  1  "'fCountShown' hostile hostileRemote"
@@ -241,11 +243,20 @@ fMain_Test(){
 
 	####
 	#### A host's color is its block's background, from the 256 as well as the basic 8, and the path has its own
-	local -r orangeBlock=$'\e[0;30;48;5;215m'  redBlock=$'\e[0;97;41m'  orangeArrow=$'\e[0;38;5;215;48;2;64;98;146m'  orangePlain=$'\e[1;38;5;215m'
+	local -r orangeBlock=$'\e[0;30;48;5;215m'  redBlock=$'\e[0;97;41m'  orangeArrow=$'\e[0;38;5;215;48;2;56;88;134m'  orangePlain=$'\e[1;38;5;215m'
 	fRunTest  equal  1  "HOSTNAME=b23 X9PS1_STYLE=powerline 'fCountShownSourced' outside orangeBlock"
 	fRunTest  equal  1  "HOSTNAME=b23 X9PS1_STYLE=powerline 'fCountShownSourced' outside orangeArrow"
 	fRunTest  equal  1  "HOSTNAME=b23 X9PS1_STYLE=plain 'fCountShownSourced' outside orangePlain"
 	fRunTest  equal  1  "HOSTNAME=b16 X9PS1_STYLE=powerline 'fCountShownSourced' outside redBlock"
+
+	####
+	#### Every other block has a fixed color, with white or black text that can be read on it
+	local -r tealBlock=$'\e[0;38;5;231;48;2;44;100;104m'  pathBlock=$'\e[0;38;5;231;48;2;56;88;134m'  cleanBlock=$'\e[0;38;5;16;48;2;122;184;130m'  dirtyBlock=$'\e[0;38;5;231;48;2;160;62;62m'
+	fRunTest  equal  1  "HOSTNAME=other X9PS1_STYLE=powerline 'fCountShownSourced' outside tealBlock"
+	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' outside pathBlock"
+	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' tracked cleanBlock"
+	fRunTest  equal  0  "X9PS1_STYLE=powerline 'fCountShownSourced' tracked dirtyBlock"
+	fRunTest  equal  1  "X9PS1_STYLE=powerline 'fCountShownSourced' messy dirtyBlock"
 
 	####
 	#### With no style set, it's blocks only if a font here has the arrow. The fc-list is a stand-in that finds one or doesn't.
