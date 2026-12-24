@@ -225,7 +225,7 @@ fMain_Test(){
 
 	local -r safeBranch="safebranch"
 	local repoName=""
-	for repoName in halfletter server nested local pipe oldfetch optional longline ordinary; do fMakeRepo "${repoName}" "${safeBranch}" "far"; done
+	for repoName in halfletter server nested local lfsserver lfslocal slow pipe oldfetch optional longline ordinary; do fMakeRepo "${repoName}" "${safeBranch}" "far"; done
 	printf '[remote "origin"]\n\turl = "\x95\\\\$(touch PWNED)"\n' > "${scratchRoot}/halfletter/.git/more"
 	git -C "${scratchRoot}/halfletter" config --unset remote.origin.url
 	git -C "${scratchRoot}/halfletter" config include.path more
@@ -239,7 +239,13 @@ fMain_Test(){
 	git -C "${scratchRoot}/ordinary" config remote.origin.url https://example.invalid/a.git
 	git -C "${scratchRoot}/ordinary" config remote.origin.pushurl ssh://git@example.invalid/a.git
 	git -C "${scratchRoot}/ordinary" config core.sshCommand 'ssh -i C:\Users\me\key'
+	printf '[include]\n\tpath = //server.invalid/share/x\n' > "${scratchRoot}/lfsserver/.lfsconfig"
+	printf '[lfs]\n\turl = https://example.invalid/a.git/info/lfs\n[include]\n\tpath = more\n' > "${scratchRoot}/lfslocal/.lfsconfig"
 	mkfifo "${scratchRoot}/pipe/.gitignore"
+	mkdir "${scratchRoot}/slowgit"
+	## Its status starts something that starts something else, the way git-lfs starts a git
+	printf '#!/bin/bash\nif [[ " $* " == *" status "* ]]; then ( echo began; ( sleep 8; echo left ); : ) >> %q; fi\nexec %q "$@"\n' "${scratchRoot}/slowgit/started" "$(command -v git)" > "${scratchRoot}/slowgit/git"
+	chmod +x "${scratchRoot}/slowgit/git"
 	git -C "${scratchRoot}/oldfetch" config remote.far.promisor true
 	mkdir "${scratchRoot}/oldgit"
 	printf '#!/bin/bash\nfor arg; do [[ "${arg}" != --no-lazy-fetch ]] || exit 129; done\nexec %q "$@"\n' "$(command -v git)" > "${scratchRoot}/oldgit/git"
@@ -255,7 +261,11 @@ fMain_Test(){
 	fRunTest  equal  0  "'fCountShownSourced' longline safeBranch"
 	fRunTest  equal  1  "'fCountShownSourced' ordinary safeBranch"
 	fRunTest  equal  1  "'fCountShownSourced' local safeBranch"
+	fRunTest  equal  0  "'fCountShownSourced' lfsserver safeBranch"
+	fRunTest  equal  1  "'fCountShownSourced' lfslocal safeBranch"
 	fRunTest  equal  0  "'fCountShownSourced' pipe safeBranch"
+	fRunTest  equal  0  "PATH='${scratchRoot}/slowgit:${PATH}' 'fCountShownSourced' slow safeBranch"
+	fRunTest  equal  1  "sleep 5; wc -l < '${scratchRoot}/slowgit/started'"
 	fRunTest  equal  0  "PATH='${scratchRoot}/oldgit:${PATH}' 'fCountShownSourced' oldfetch safeBranch"
 	fRunTest  equal  1  "PATH='${scratchRoot}/oldgit:${PATH}' 'fCountShownSourced' local safeBranch"
 

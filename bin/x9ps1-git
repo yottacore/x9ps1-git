@@ -219,6 +219,8 @@ function fX9ps1Git_CheckFiles() {
 	local -i began=SECONDS  || return 1
 	fX9ps1Git_CheckConfig "${common}/config" || return 1
 	fX9ps1Git_CheckConfig "${gitDir}/config.worktree" || return 1
+	## Git LFS has git read this one, with what it includes
+	fX9ps1Git_CheckConfig "./.lfsconfig" || return 1
 	## Folders with more of the repository's objects
 	file="${common}/objects/info/alternates"
 	fX9ps1Git_ReadFile text "${file}" || return 1
@@ -276,6 +278,34 @@ function fX9ps1Git_GoToTop() {
 	return 0
 }
 
+## Ends the git with the process ID in $1, and all it started. A git-lfs would go on without it, and so would the git that one started.
+function fX9ps1Git_End() {
+	local all="${1}"  last=""  || return 1
+	local -a found=()  || return 1
+	local -i i=0  || return 1
+	local IFS=$' \t\n'  || return 1
+	## This bash can't see what a Windows git started, but Windows can
+	case "${OSTYPE:-}" in msys*|cygwin*)
+		if { IFS= read -r last < "/proc/${1}/winpid"; } 2>/dev/null; then MSYS2_ARG_CONV_EXCL="*" taskkill /F /T /PID "${last}" >/dev/null 2>&1; fi
+		last="${all}" ;;
+	esac
+	## They're stopped first, so that none can start another while they're being looked up. Without a ps, it's only the first one.
+	# shellcheck disable=2086,2207  ## Splitting them is the point, and they're all numbers.
+	until [[ "${all}" == "${last}" ]]; do
+		last="${all}"
+		kill -STOP ${all} 2>/dev/null
+		found=($(exec ps -A -o ppid= -o pid= 2>/dev/null))
+		for ((i = 0; i + 1 < ${#found[@]}; i += 2)); do
+			case " ${all} " in
+				*" ${found[i + 1]} "*)  ;;
+				*" ${found[i]} "*)  all="${all} ${found[i + 1]}" ;;
+			esac
+		done
+	done
+	# shellcheck disable=2086
+	kill -9 ${all} 2>/dev/null
+}
+
 ## Fills gitRemotes with the settings that name a remote, and gitArgs with options that keep 'git status' from running any command the repository's own config names. Fails if there's one that can't be turned off.
 function fX9ps1Git_ReadConfig() {
 	local keys='^(filter\.|lfs\.(storage$|extension\.)|core\.bare$|extensions\.partialclone$|branch\..*\.remote$|remote\..*\.(url|promisor|partialclonefilter)$|x9ps1\.end$)'  tab=$'\t'  nl=$'\n'  || return 1
@@ -293,7 +323,7 @@ function fX9ps1Git_ReadConfig() {
 		end="x9ps1.end ${RANDOM}${RANDOM}${RANDOM}"
 		IFS= read -r -t 2 "${how[@]}" text < <(exec git -c "${end/ /=}" config ${scope:+"${scope}"} --get-regexp "${keys}" 2>&1)
 		if [[ "${text}" == *"${nl}${scope:+"command${tab}"}${end}${nl}" ]]; then isWhole=1; break; fi
-		if ((SECONDS - began > 1)); then kill -9 "${!}" 2>/dev/null; isLate=1; return 1; fi
+		if ((SECONDS - began > 1)); then fX9ps1Git_End "${!}"; isLate=1; return 1; fi
 		if [[ "${text}" != *"unknown option"*"show-scope"* ]]; then return 1; fi
 		__x9ps1Git_NoScopes=1
 		echo "noscopes"
@@ -380,7 +410,7 @@ function fX9ps1Git_ReadStatus() {
 		esac
 		left=$((5 + began - SECONDS))
 	done < <(exec git "${gitArgs[@]}" status --porcelain=v2 --branch --ignore-submodules=dirty 2>/dev/null)
-	if ((isCommitted && SECONDS - began > 4)); then kill -9 "${!}" 2>/dev/null; isLate=1; return 1; fi
+	if ((isCommitted && SECONDS - began > 4)); then fX9ps1Git_End "${!}"; isLate=1; return 1; fi
 	[[ -n "${gitBranch}" && "${#gitBranch}" -le 4096 ]]
 }
 
