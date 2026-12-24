@@ -121,6 +121,13 @@ function fX9ps1Git_IsLocalPath() {
 	return 0
 }
 
+## The same for a path that git reads from a file. One from the root is on the drive to a Windows git, and in Git's or MSYS2's own folder to this bash, so the wrong file could be checked.
+function fX9ps1Git_IsLocalInFile() {
+	fX9ps1Git_IsLocalPath "${1}" || return 1
+	case "${1}" in [/\\]*) case "${OSTYPE:-}" in msys*|cygwin*) return 1 ;; esac ;; esac
+	return 0
+}
+
 ## Reads the path in file $2, after the text in $3, into the variable named by $1. Fails if it isn't a local one. Like git, it takes the whole file, without the line breaks at the end.
 function fX9ps1Git_ReadPath() {
 	local text=""  || return 1
@@ -130,7 +137,7 @@ function fX9ps1Git_ReadPath() {
 	while [[ "${text}" == *[$'\r\n'] ]]; do text="${text%?}"; done
 	[[ "${text}" == "${3:-}"* ]] || return 1
 	text="${text#"${3:-}"}"
-	fX9ps1Git_IsLocalPath "${text}" || return 1
+	fX9ps1Git_IsLocalInFile "${text}" || return 1
 	printf -v "${1}" '%s' "${text}"
 }
 
@@ -152,7 +159,7 @@ function fX9ps1Git_ReadFile() {
 ## Makes $2, from a file in folder $3, into the path git would open, in the variable named by $1. Fails if it isn't a local one.
 function fX9ps1Git_FullPath() {
 	local full="${2}"  || return 1
-	fX9ps1Git_IsLocalPath "${full}" || return 1
+	fX9ps1Git_IsLocalInFile "${full}" || return 1
 	case "${full}" in
 		/*)  ;;
 		[~]/*)  [[ -n "${HOME:-}" ]] || return 1; full="${HOME}/${full#??}" ;;

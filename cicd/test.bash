@@ -261,6 +261,12 @@ fMain_Test(){
 	fRunTest  equal  0  "'fCountShownSourced' longline safeBranch"
 	fRunTest  equal  1  "'fCountShownSourced' ordinary safeBranch"
 	fRunTest  equal  1  "'fCountShownSourced' local safeBranch"
+	## In Git Bash, a path from the root is one file to bash and another to git
+	fMakeRepo rooted "${safeBranch}" "far"
+	git -C "${scratchRoot}/rooted" config include.path "${scratchRoot}/local/.git/more"
+	fRunTest  equal  1  "OSTYPE=linux-gnu 'fCountShownSourced' rooted safeBranch"
+	fRunTest  equal  0  "OSTYPE=msys 'fCountShownSourced' rooted safeBranch"
+	fRunTest  equal  1  "OSTYPE=msys 'fCountShownSourced' local safeBranch"
 	## Git Bash rewrites a path in an argument unless it's told not to, so no git call can have one that needs it. This git writes down what's wrong.
 	fMakeRepo rewrite "${safeBranch}" "far"
 	git -C "${scratchRoot}/rewrite" config core.sshCommand 'ssh -i C:\Users\me\key'

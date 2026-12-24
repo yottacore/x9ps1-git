@@ -52,7 +52,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - In a double-byte locale such as GBK, a remote's address or a folder's name could run a command.
 
-- Git could look for a file on a server that a downloaded repository's config names. Now there's no git part if any setting in it could be a server's path, other than the address of a remote or a submodule. There's none if an included file has an include of its own either. The same goes for a `.lfsconfig`, which Git LFS has git read.
+- Git could look for a file on a server that a downloaded repository's config names. Now there's no git part if any setting in it could be a server's path, other than the address of a remote or a submodule. There's none if an included file has an include of its own either. The same goes for a `.lfsconfig`, which Git LFS has git read. In Git Bash, there's none if a path in one of those files starts with a slash and no drive letter.
 
 - A very long line in a repository's config kept the prompt busy for minutes. Over 4,096 characters there's no git part now.
 
