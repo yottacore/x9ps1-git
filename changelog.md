@@ -36,7 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- The script can be sourced from `.bashrc`, with `PROMPT_COMMAND='fX9ps1Git_SetPs1'`. Outside a git working tree the prompt then starts no process, where it used to start five, and inside one it runs git twice, where it started thirteen processes. The old one-liner still works, at one new bash per prompt.
+- The script can be sourced from `.bashrc`, with `PROMPT_COMMAND='fX9ps1Git_SetPs1'`. Outside a git working tree the prompt then starts no process, where it used to start five, and inside one it starts a subshell that runs git twice, where it started thirteen processes. Where the repository's config includes another file, or has a value such as a Windows path, git runs once more. The old one-liner still works, at one new bash per prompt.
 
 - A directory is checked for a `.git` above it before git is asked anything. A `.git` file counts, as in a linked worktree, and so does `GIT_DIR`. A symlink on the way up still asks git, since git goes by the real path.
 
@@ -45,6 +45,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Changing to the folder of a downloaded repository could run a command set in that repository's `core.fsmonitor`.
+
+- With git before 2.45, changing to the folder of a downloaded partial clone could run a command from its config. The git part is left out there now.
+
+- In Git Bash, changing to the folder of a downloaded repository with Git LFS files could run a program from it. Git LFS itself didn't run, so its files could show as changed.
+
+- In a double-byte locale such as GBK, a command in a remote's address or a folder's name could run.
+
+- Git could look for a file on a server that a downloaded repository's config names. The git part is left out now if any setting in that config could be a path on a server, other than the address of a remote or a submodule. It's also left out if a file the config includes has an include of its own. A `.lfsconfig` is checked the same way, since Git LFS has git read it. In Git Bash, the git part is also left out if a path in one of those files starts with a slash rather than a drive letter.
+
+- A very long line in a repository's config could keep the prompt busy for minutes. The git part is left out now if a line or a value is over 4,096 characters.
+
+- A named pipe in a downloaded repository could keep the prompt from coming up. Git now gets 2 seconds for the config and 5 for the status. After that it's stopped, along with anything it started, such as Git LFS, and that repository isn't asked again for a minute.
 
 - With no `origin` and no remote tracked, the first remote by name was picked even when it had no URL, so no repository showed. It's the first one with a URL now.
 
