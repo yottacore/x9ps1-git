@@ -60,7 +60,7 @@
 ## Text from git goes into PS1, which bash expands at every prompt. A branch named '$(cmd)' is legal, and would run.
 ## Root sees a '$' in a name as '#', since '\$' is the prompt's own uid escape; that is display only.
 ## A backslash takes 4, since bash goes over PS1 twice.
-## Values come back through the variable named in $1, since a $( ) would cost a process.
+## Values come back through the variable named in $1, since a $( ) would cost a process. $3 is 1 if the caller has set the C locale and found it was UTF-8 before.
 function fX9ps1Git_PromptSafe() {
 	printf -v "${1}" '%s' ""
 	## Bash gets UTF-8 right, so there the letters can stay. The euro sign is one letter in it, and in no double-byte locale.
@@ -171,7 +171,7 @@ function fX9ps1Git_FullPath() {
 }
 
 ## Can git read file $1, a config, without going to a server? Each new git acts on more of the settings, some as soon as it reads them, so this goes by what a value looks like and not by a list of names. The path of a server has 2 slashes in a row, whatever is put in front of it. $2 is 1 for an included file, which can't have an include of its own.
-## Fails too if a line or a value is over 4096 characters. Bash can take minutes to cut up a very long one.
+## Fails too if a line or a value is over 4096 characters. Bash can take minutes to cut up a very long one. The time counts from the caller's began, and running out sets its isLate.
 function fX9ps1Git_CheckConfig() {
 	local text=""  item=""  name=""  path=""  || return 1
 	local -a lines=()  || return 1
