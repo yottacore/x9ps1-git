@@ -30,7 +30,7 @@
 ##
 ##		The older one-liner, PROMPT_COMMAND='PS1=`x9ps1-git`', still works. But it starts
 ##		a new bash for every prompt, where the sourced form starts nothing outside a git
-##		working tree, and only git and a subshell for it inside one.
+##		working tree, and only a subshell and git inside one.
 ##
 ##	Usage:
 ##
@@ -60,17 +60,17 @@
 ## Text from git goes into PS1, which bash expands at every prompt. A branch named '$(cmd)' is legal, and would run.
 ## Root sees a '$' in a name as '#', since '\$' is the prompt's own uid escape; that is display only.
 ## A backslash takes 4, since bash goes over PS1 twice.
-## Values come back through the variable named in $1, since a $( ) would cost a process. $3 is 1 if the caller has set the C locale and found it was UTF-8 before.
+## Values come back through the variable named in $1, since a $( ) would cost a process. $3 is 1 if the locale was UTF-8 before the caller set the C one.
 function fX9ps1Git_PromptSafe() {
 	printf -v "${1}" '%s' ""
-	## Bash gets UTF-8 right, so there the letters can stay. The euro sign is one letter in it, and in no double-byte locale.
+	## Bash gets UTF-8 right, so the letters can stay there. These 3 bytes are the euro sign in UTF-8, and aren't one letter in any double-byte locale.
 	local isUtf8="${3:-0}"  || return 1
 	if [[ $'\xe2\x82\xac' == ? ]]; then isUtf8=1; fi
-	## In a double-byte locale, half a letter in front of a backslash takes the backslash for its other half, and the escape is gone. In the C locale every byte is its own.
+	## In a double-byte locale, half a letter in front of a backslash takes the backslash for its other half, and the escape is gone. In the C locale every byte is a letter of its own.
 	local LC_ALL=C  || return 1
 	local val="${2:0:4096}"  || return 1
 	val="${val//[[:cntrl:]]/}"
-	val="${val//$'\xc2'[$'\x80'-$'\x9f']/?}"  ## U+0080 to U+009F. Taken out instead, 2 halves around one could make another.
+	val="${val//$'\xc2'[$'\x80'-$'\x9f']/?}"  ## U+0080 to U+009F. If one was taken out, the bytes around it could make another.
 	if [[ "${isUtf8}" != "1" && "${val}" == *[\\\$\`]* ]]; then val="${val//[$'\x80'-$'\xff']/?}"; fi
 	val="${val//\\/\\\\\\\\}"
 	val="${val//\$/\\\$}"
@@ -78,7 +78,7 @@ function fX9ps1Git_PromptSafe() {
 	printf -v "${1}" '%s' "${val}"
 }
 
-## Puts the folder into the variable named by $1, as text for PS1. Bash's own \w has the double-byte trouble too, so it's only for plain ASCII.
+## Puts the folder into the variable named by $1, as text for PS1. Bash's own \w has the double-byte trouble too, so it's only used for plain ASCII.
 function fX9ps1Git_ShowPath() {
 	printf -v "${1}" '%s' "?"
 	local path="${PWD:-}"  isUtf8=0  || return 1
@@ -90,7 +90,7 @@ function fX9ps1Git_ShowPath() {
 }
 
 ## Moves the first line of the variable named by $2 to the one named by $1. In Shift-JIS bash can't find a line break in a pattern, so this is done in the C locale.
-## Neither can be an integer variable. Bash works out what's put in one, and would run a $( ) in it.
+## Neither can be an integer variable. Bash does the math on what's put in one, and would run a $( ) in it.
 function fX9ps1Git_TakeLine() {
 	local LC_ALL=C  || return 1
 	printf -v "${1}" '%s' "${!2%%$'\n'*}"
@@ -121,7 +121,7 @@ function fX9ps1Git_IsLocalPath() {
 	return 0
 }
 
-## The same for a path that git reads from a file. One from the root is on the drive to a Windows git, and in Git's or MSYS2's own folder to this bash, so the wrong file could be checked.
+## The same, for a path that git reads from a file. To a Windows git, a path from the root is on the current drive. To this bash it's in Git's or MSYS2's own folder, so the wrong file could be checked.
 function fX9ps1Git_IsLocalInFile() {
 	fX9ps1Git_IsLocalPath "${1}" || return 1
 	case "${1}" in [/\\]*) case "${OSTYPE:-}" in msys*|cygwin*) return 1 ;; esac ;; esac
@@ -141,7 +141,7 @@ function fX9ps1Git_ReadPath() {
 	printf -v "${1}" '%s' "${text}"
 }
 
-## Reads file $2 into the variable named by $1, which is left empty if there isn't one. Fails if git shouldn't read it either: a pipe could keep it waiting, and a link on Windows can name a server.
+## Reads file $2 into the variable named by $1, which is left empty if there isn't a file. Fails if git shouldn't read it either, since a pipe could keep it waiting, and a link on Windows can name a server.
 function fX9ps1Git_ReadFile() {
 	local whole=""  || return 1
 	printf -v "${1}" '%s' ""
@@ -151,12 +151,12 @@ function fX9ps1Git_ReadFile() {
 		return 0
 	fi
 	[[ -f "${2}" ]] || return 1
-	## It only succeeds on a file that's over 1 MB, or has a null in it
+	## The read only succeeds on a file that's over 1 MB, or has a null in it
 	if { IFS= read -r -d '' -n 1048576 whole < "${2}"; } 2>/dev/null; then return 1; fi
 	printf -v "${1}" '%s' "${whole}"
 }
 
-## Makes $2, from a file in folder $3, into the path git would open, in the variable named by $1. Fails if it isn't a local one.
+## Works out the path git would open for $2, which comes from a file in folder $3, and puts it in the variable named by $1. Fails if it isn't a local one.
 function fX9ps1Git_FullPath() {
 	local full="${2}"  || return 1
 	fX9ps1Git_IsLocalInFile "${full}" || return 1
@@ -170,8 +170,8 @@ function fX9ps1Git_FullPath() {
 	printf -v "${1}" '%s' "${full}"
 }
 
-## Can git read file $1, a config, without going to a server? Each new git acts on more of the settings, some as soon as it reads them, so this goes by what a value looks like and not by a list of names. The path of a server has 2 slashes in a row, whatever is put in front of it. $2 is 1 for an included file, which can't have an include of its own.
-## Fails too if a line or a value is over 4096 characters. Bash can take minutes to cut up a very long one. The time counts from the caller's began, and running out sets its isLate.
+## Can git read file $1, a config, without going to a server? Each new git acts on more of the settings, some as soon as it reads them, so this goes by what a value looks like rather than by a list of names. A server's path has 2 slashes in a row, whatever is put in front of it. $2 is 1 for an included file, which can't have an include of its own.
+## Fails too if a line or a value is over 4096 characters. Bash can take minutes to cut up a very long one. The time limit counts from the caller's began, and going over it sets the caller's isLate.
 function fX9ps1Git_CheckConfig() {
 	local text=""  item=""  name=""  path=""  || return 1
 	local -a lines=()  || return 1
@@ -183,7 +183,7 @@ function fX9ps1Git_CheckConfig() {
 	lines=(${text})
 	IFS=$' \t\n'
 	if ((! ${#lines[@]})); then return 0; fi
-	## Most have nothing to look into, and then it doesn't take a process. The slashes can also be split up, by quotes or a backslash.
+	## Most configs don't have anything to look into, and then this doesn't need a process. The slashes can also be split up, by quotes or a backslash.
 	for item in "${lines[@]}"; do
 		if ((${#item} > 4096)); then return 1; fi
 		case "${item}" in
@@ -194,7 +194,7 @@ function fX9ps1Git_CheckConfig() {
 	done
 	if ((SECONDS - began > 1)); then isLate=1; return 1; fi
 	if ((isPlain)); then return 0; fi
-	## Git takes the quotes out. It's told of no repository, or it would read this one's config on its own, includes and all.
+	## Git takes the quotes out. Without a GIT_DIR that points nowhere, it would read this repository's config on its own, includes and all.
 	while IFS= read -r -d '' item; do
 		if [[ "${item}" == "whole" ]]; then return 0; fi
 		if ((${#item} > 4096)); then return 1; fi
@@ -204,7 +204,7 @@ function fX9ps1Git_CheckConfig() {
 		case "${name}" in
 			include.path|includeif.*.path)
 				if [[ "${2:-}" == "1" ]]; then return 1; fi
-				## The one about a remote's address only compares it
+				## The condition about a remote's address only compares it
 				case "${name}" in includeif.hasconfig:*) ;; *[/\\][/\\?]*) return 1 ;; esac
 				fX9ps1Git_FullPath path "${item#?}" "${1%/*}" || return 1
 				fX9ps1Git_CheckConfig "${path}" 1 || return 1
@@ -247,7 +247,7 @@ function fX9ps1Git_GoToTop() {
 	local last=""  line=""  || return 1
 	## Only 'git config' heeds GIT_CONFIG. The next 2 keep a partial clone from fetching what it lacks, with a command its config can name.
 	## The trace shows which repository git took. The C locale keeps it in English. In any other one, a Mac's git leaves a filter out of the list when its name isn't valid text, and runs it anyway.
-	## Git Bash rewrites what looks like a path in an argument, and without the last one, the /dev/null in the command for Git LFS turns into another command. So no git here can have an argument that needs it, such as a folder that starts with /c/.
+	## The last one stops Git Bash from rewriting what looks like a path in an argument, such as the /dev/null in the command for Git LFS. So a git call here can't have an argument that needs the rewrite, such as a folder that starts with /c/.
 	unset GIT_CONFIG GIT_TRACE GIT_TRACE2 && export GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL=none GIT_TRACE_SETUP=1 LC_ALL=C MSYS2_ARG_CONV_EXCL="*" || return 1
 	if [[ -n "${GIT_DIR:-}" ]]; then
 		case "${GIT_DIR}" in /*|[A-Za-z]:*) ;; *) GIT_DIR="${PWD}/${GIT_DIR}" ;; esac
@@ -286,7 +286,7 @@ function fX9ps1Git_GoToTop() {
 	return 0
 }
 
-## Ends the git with the process ID in $1, and all it started. A git-lfs would go on without it, and so would the git that one started.
+## Ends the git with the process ID in $1, and everything it started. Otherwise a git-lfs goes on without it, and so does the git that git-lfs started.
 function fX9ps1Git_End() {
 	local all="${1}"  last=""  || return 1
 	local -a found=()  || return 1
@@ -297,7 +297,7 @@ function fX9ps1Git_End() {
 		if { IFS= read -r last < "/proc/${1}/winpid"; } 2>/dev/null; then MSYS2_ARG_CONV_EXCL="*" taskkill /F /T /PID "${last}" >/dev/null 2>&1; fi
 		last="${all}" ;;
 	esac
-	## They're stopped first, so that none can start another while they're being looked up. Without a ps, it's only the first one.
+	## They're stopped first, so that none can start another while they're being looked up. Without a ps, only the first one is ended.
 	# shellcheck disable=2086,2207  ## Splitting them is the point, and they're all numbers.
 	until [[ "${all}" == "${last}" ]]; do
 		last="${all}"
@@ -322,12 +322,12 @@ function fX9ps1Git_ReadConfig() {
 	local -a how=(-d "")  lines=()  || return 1
 	local -i hasLfs=0  skipLfs=0  isPartial=0  isBare=0  isWhole=0  began=SECONDS  || return 1
 	gitArgs=(--no-optional-locks -c core.fsmonitor=false -c status.renames=false)  ## A search for renames can read files a partial clone doesn't have.
-	## Bash 5 can read more than a byte at a time, which counts with a couple thousand branches
+	## Bash 5 can read more than a byte at a time, which matters with a couple thousand branches
 	if ((BASH_VERSINFO[0] >= 5)); then how=(-N 100000000); fi
 	## Git before 2.26 can't say whose setting it is, so there every filter counts as the repository's.
 	for scope in --show-scope ""; do
 		if [[ -n "${scope}" && -n "${__x9ps1Git_NoScopes:-}" ]]; then continue; fi
-		## Git lists this one last, and nobody else knows the number. Bash 3.2 can't tell how a git in the background ended, or if it did, so this is how the list is known to be whole.
+		## Git lists this one last, and nobody else knows the number. Bash 3.2 can't tell how a git in the background ended, or if it did, so this line shows that the list is whole.
 		end="x9ps1.end ${RANDOM}${RANDOM}${RANDOM}"
 		IFS= read -r -t 2 "${how[@]}" text < <(exec git -c "${end/ /=}" config ${scope:+"${scope}"} --get-regexp "${keys}" 2>&1)
 		if [[ "${text}" == *"${nl}${scope:+"command${tab}"}${end}${nl}" ]]; then isWhole=1; break; fi
@@ -343,7 +343,7 @@ function fX9ps1Git_ReadConfig() {
 	if [[ "${line}" == ".git" ]]; then [[ "${gitDir}" == ".git" || "${gitDir}" == */.git ]] || return 1
 	else                               [[ "${line}" -ef "${gitDir}" ]] || return 1
 	fi
-	## The settings start after the trace. Bash uses these 2 characters for itself, and an old one can lose them when it splits text. Then a filter's name would be another.
+	## The settings start after the trace. Bash uses these 2 characters for itself, and an old bash can lose them when it splits text. Then a filter's name would come out wrong.
 	text="${text#*" setup: prefix: "}"
 	text="${text#*"${nl}"}"
 	case "${text}" in *[$'\x01'$'\x7f']*) return 1 ;; esac
@@ -380,7 +380,7 @@ function fX9ps1Git_ReadConfig() {
 			core.bare|"core.bare "*)
 				case "${scope}" in system|global|command) continue ;; esac
 				case "${line#core.bare }" in [Ff]alse|FALSE|[Nn]o|NO|[Oo]ff|OFF|0|"") ;; *) isBare=1 ;; esac ;;
-			## Any one of these makes git fetch, whoever set it. These go before the next line, since a remote's name can have '.url ' in it.
+			## Any one of these makes git fetch, whoever set it. They're checked before the next line, since a remote's name can have '.url ' in it.
 			extensions.partialclone|"extensions.partialclone "*|remote.*.promisor|remote.*".promisor "*|remote.*.partialclonefilter|remote.*".partialclonefilter "*)  isPartial=1 ;;
 			branch.*".remote "*|remote.*".url "*)  gitRemotes+=("${line}") ;;
 			*)  return 1 ;;
@@ -392,7 +392,7 @@ function fX9ps1Git_ReadConfig() {
 		if [[ -f .git ]]; then IFS= read -r line < .git || true; fi
 		if [[ "${line}" != *[/\\]worktrees[/\\]* ]]; then return 1; fi
 	fi
-	## Git before 2.45 may not heed GIT_NO_LAZY_FETCH, and GIT_ALLOW_PROTOCOL doesn't stop a credential helper. It doesn't know this option either, so it stops there.
+	## Git before 2.45 may not heed GIT_NO_LAZY_FETCH, and GIT_ALLOW_PROTOCOL doesn't stop a credential helper. That git doesn't know this option either, so it quits with an error.
 	if ((isPartial)); then gitArgs+=(--no-lazy-fetch); fi
 	## Git LFS runs any extension the config names, so it gets its standard commands and doesn't see the config. Then it can't know of an extension or a storage folder set up on purpose either, and would store a second copy of the file, so it's turned off for those.
 	if ((skipLfs)); then
@@ -404,7 +404,7 @@ function fX9ps1Git_ReadConfig() {
 }
 
 ## The branch, whether everything's committed, and where it stands against its upstream, from one 'git status'. The porcelain form is the same in every language, where the plain status text is different than that, since it's translated.
-## A pipe in the work tree, such as one called .gitignore, would keep git waiting for good, so it gets 5 seconds.
+## A pipe in the work tree could keep git waiting for good, so it gets 5 seconds.
 function fX9ps1Git_ReadStatus() {
 	local line=""  || return 1
 	local -i began=SECONDS  left=5  || return 1
@@ -422,8 +422,8 @@ function fX9ps1Git_ReadStatus() {
 	[[ -n "${gitBranch}" && "${#gitBranch}" -le 4096 ]]
 }
 
-## Everything that needs git. Prints "shown" and then a line each for the branch, whether it's all committed, how far ahead of its upstream and how far behind, and the remote's address. Without an upstream the 2 counts are empty. If git took too long it's "late" and the folder. Either can have "noscopes" before it.
-## Meant for a $( ), so that none of it stays in the shell. The time limits need git in the background, and out here $! would stop being the last job of whoever is typing.
+## Everything that needs git. Prints "shown" and then a line each for the branch, whether it's all committed, how far ahead of its upstream and how far behind, and the remote's address. Without an upstream the 2 counts are empty. If git took too long, it prints "late" and the folder instead. Either can have "noscopes" before it.
+## Meant for a $( ), so that none of it stays in the shell. The time limits need git in the background, and in the shell itself that would change $!, which is the user's last job.
 function fX9ps1Git_Ask() {
 	local gitDir=""  common=""  gitBranch=""  gitAheadBehind=""  remote=""  url=""  line=""  name=""  || return 1
 	local -a gitArgs=()  gitRemotes=()  || return 1
@@ -461,7 +461,7 @@ function fX9ps1Git_Ask() {
 	fi
 	line=""
 	if [[ -n "${gitAheadBehind}" ]]; then line="${gitAheadBehind##*-}"; fi
-	url="${url#*@}"  ## An ssh remote starts with 'git@' on every line, so it says nothing.
+	url="${url#*@}"  ## An ssh remote nearly always starts with 'git@', so it's left off.
 	printf '%s\n' shown "${gitBranch}" "${isCommitted}" "${gitAheadBehind%% *}" "${line}" "${url}"
 }
 
@@ -658,7 +658,7 @@ function fX9ps1Git_Build() {
 	local -r final_BracketL="${colorMiscDelim}[${colorRESET}"
 	local -r final_BracketR="${colorMiscDelim}]${colorRESET}"
 
-	## Only file tests until a .git turns up, then a $( ) and 2 git calls from it.
+	## Only file tests until a .git turns up, then a $( ) that runs git twice, or 3 times for some configs.
 	if fX9ps1Git_MaybeInRepo && command -v git >/dev/null 2>&1; then
 
 		local -r nl=$'\n'
@@ -674,7 +674,7 @@ function fX9ps1Git_Build() {
 			__x9ps1Git_LateUntil=$((SECONDS + 60))
 		elif [[ "${answerLine}" == "shown" ]]; then
 
-			## The $( ) takes off the line breaks at the end
+			## The $( ) takes off the line breaks at the end, so there have to be enough again
 			gitAnswer="${gitAnswer}${nl}${nl}${nl}${nl}"
 			local gitBranch=""  gitAhead=""  gitBehind=""  gitRepo=""  safeText=""
 			local -i isCommitted=0  isInSyncWithUpstream=0
@@ -842,4 +842,4 @@ set +eE
 ##		- 20261006 JC: Can be sourced, then PROMPT_COMMAND calls fX9ps1Git_SetPs1. Outside a git working tree it starts no process, and inside one only two git calls.
 ##		- 20261007 JC: On macOS the arrow before the second line is U+279C, since no Mac font has U+1F846.
 ##		- 20261222 JC: Added the powerline style, used when a font has the arrow or X9PS1_STYLE=powerline. Commands a repository's config names are turned off, such as core.fsmonitor or a filter. Hosts can have a 256-color color.
-##		- 20261223 JC: A downloaded repository can't run a command through an old git's fetch or a name in a double-byte locale, have git open a path on a server, or keep the prompt waiting. Git runs from a subshell with a time limit, which is one more process.
+##		- 20261223 JC: Fixed more ways for a downloaded repository to run a command, have git open a path on a server, or keep the prompt waiting. Git runs from a subshell with a time limit, which is one more process.

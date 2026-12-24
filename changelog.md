@@ -46,17 +46,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Changing to the folder of a downloaded repository could run a command set in that repository's `core.fsmonitor`.
 
-- With a git from before 2.45, changing to the folder of a downloaded partial clone could run a command that its config sets as a credential helper. In a partial clone, such a git isn't asked for the status any more.
+- With git before 2.45, changing to the folder of a downloaded partial clone could run a command from its config. The git part is left out there now.
 
-- In Git Bash, changing to the folder of a downloaded repository with Git LFS files could run a program in it. Git LFS didn't run there either, so its files could show as changed.
+- In Git Bash, changing to the folder of a downloaded repository with Git LFS files could run a program from it. Git LFS itself didn't run, so its files could show as changed.
 
-- In a double-byte locale such as GBK, a remote's address or a folder's name could run a command.
+- In a double-byte locale such as GBK, a command in a remote's address or a folder's name could run.
 
-- Git could look for a file on a server that a downloaded repository's config names. Now there's no git part if any setting in it could be a server's path, other than the address of a remote or a submodule. There's none if an included file has an include of its own either. The same goes for a `.lfsconfig`, which Git LFS has git read. In Git Bash, there's none if a path in one of those files starts with a slash and no drive letter.
+- Git could look for a file on a server that a downloaded repository's config names. The git part is left out now if any setting in that config could be a path on a server, other than the address of a remote or a submodule. It's also left out if a file the config includes has an include of its own. A `.lfsconfig` is checked the same way, since Git LFS has git read it. In Git Bash, the git part is also left out if a path in one of those files starts with a slash rather than a drive letter.
 
-- A very long line in a repository's config kept the prompt busy for minutes. Over 4,096 characters there's no git part now.
+- A very long line in a repository's config could keep the prompt busy for minutes. The git part is left out now if a line or a value is over 4,096 characters.
 
-- A named pipe in a downloaded repository kept the prompt from coming up. Git gets 2 seconds for the config and 5 for the status, and after that the repository isn't asked again for a minute. Whatever git started is ended with it, such as Git LFS.
+- A named pipe in a downloaded repository could keep the prompt from coming up. Git now gets 2 seconds for the config and 5 for the status. After that it's stopped, along with anything it started, such as Git LFS, and that repository isn't asked again for a minute.
 
 - With no `origin` and no remote tracked, the first remote by name was picked even when it had no URL, so no repository showed. It's the first one with a URL now.
 
