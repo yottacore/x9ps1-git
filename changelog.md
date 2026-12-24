@@ -36,7 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- The script can be sourced from `.bashrc`, with `PROMPT_COMMAND='fX9ps1Git_SetPs1'`. Outside a git working tree the prompt then starts no process, where it used to start five, and inside one it runs git twice, where it started thirteen processes. The old one-liner still works, at one new bash per prompt.
+- The script can be sourced from `.bashrc`, with `PROMPT_COMMAND='fX9ps1Git_SetPs1'`. Outside a git working tree the prompt then starts no process, where it used to start five, and inside one it starts a subshell that runs git twice, where it started thirteen processes. Where the repository's config includes another file, git runs once more. The old one-liner still works, at one new bash per prompt.
 
 - A directory is checked for a `.git` above it before git is asked anything. A `.git` file counts, as in a linked worktree, and so does `GIT_DIR`. A symlink on the way up still asks git, since git goes by the real path.
 
@@ -45,6 +45,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Changing to the folder of a downloaded repository could run a command set in that repository's `core.fsmonitor`.
+
+- With a git from before 2.45, changing to the folder of a downloaded partial clone could run a command that its config sets as a credential helper. In a partial clone, such a git isn't asked for the status any more.
+
+- In a double-byte locale such as GBK, a remote's address or a folder's name could run a command.
+
+- Git could look for a file on a server that a downloaded repository's config names. Now there's no git part for one, and none if an included file has an include of its own.
+
+- A named pipe in a downloaded repository kept the prompt from coming up. Git gets 2 seconds for the config and 5 for the status, and after that the repository isn't asked again for a minute.
 
 - With no `origin` and no remote tracked, the first remote by name was picked even when it had no URL, so no repository showed. It's the first one with a URL now.
 

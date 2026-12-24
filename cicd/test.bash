@@ -116,6 +116,12 @@ fCountRan(){
 	{ compgen -G "${scratchRoot}/$1/PWNED*" || true; } | wc -l
 }
 
+## The same, after a prompt in a bash that starts in the GBK locale made for the test. It only takes a locale from there at its start.
+fCountRanInGbk(){
+	( cd "${scratchRoot}/$1" && LOCPATH="${scratchRoot}" LC_ALL=en_US.GBK "${BASH}" --norc --noprofile -c 'source "$1" && fX9ps1Git_SetPs1 && : "${PS1@P}"' x "${exe1}" ) >/dev/null 2>&1 || true
+	fCountRan "$1"
+}
+
 fRemoveScratch(){
 	[[ "$(basename "${scratchRoot}")" == x9ps1-test.* && -d "${scratchRoot}" ]] && rm -rf -- "${scratchRoot}"
 	:
@@ -214,6 +220,38 @@ fMain_Test(){
 	fRunTest  equal  0  "'fCountShownSourced' / markNo"
 
 	####
+	#### A downloaded repository can't run anything through its address, name a server, or keep the prompt waiting. A local include is fine.
+	fEcho; fEcho ">>> TESTSECTION: Downloaded repositories"; fEcho
+
+	local -r safeBranch="safebranch"
+	local repoName=""
+	for repoName in halfletter server nested local pipe oldfetch; do fMakeRepo "${repoName}" "${safeBranch}" "far"; done
+	printf '[remote "origin"]\n\turl = "\x95\\\\$(touch PWNED)"\n' > "${scratchRoot}/halfletter/.git/more"
+	git -C "${scratchRoot}/halfletter" config --unset remote.origin.url
+	git -C "${scratchRoot}/halfletter" config include.path more
+	git -C "${scratchRoot}/server" config core.excludesFile //server.invalid/share/x
+	git -C "${scratchRoot}/nested" config include.path more
+	git -C "${scratchRoot}/nested" config -f .git/more include.path //server.invalid/share/x
+	git -C "${scratchRoot}/local" config include.path more
+	touch "${scratchRoot}/local/.git/more"
+	mkfifo "${scratchRoot}/pipe/.gitignore"
+	git -C "${scratchRoot}/oldfetch" config remote.far.promisor true
+	mkdir "${scratchRoot}/oldgit"
+	printf '#!/bin/bash\nfor arg; do [[ "${arg}" != --no-lazy-fetch ]] || exit 129; done\nexec %q "$@"\n' "$(command -v git)" > "${scratchRoot}/oldgit/git"
+	chmod +x "${scratchRoot}/oldgit/git"
+	if localedef -c -i en_US -f GBK "${scratchRoot}/en_US.GBK" >/dev/null 2>&1 || [[ -d "${scratchRoot}/en_US.GBK" ]]; then
+		fRunTest  equal  0  "'fCountRanInGbk' halfletter"
+	else
+		fEcho "There's no GBK locale here, so that was skipped."
+	fi
+	fRunTest  equal  0  "'fCountShownSourced' server safeBranch"
+	fRunTest  equal  0  "'fCountShownSourced' nested safeBranch"
+	fRunTest  equal  1  "'fCountShownSourced' local safeBranch"
+	fRunTest  equal  0  "'fCountShownSourced' pipe safeBranch"
+	fRunTest  equal  0  "PATH='${scratchRoot}/oldgit:${PATH}' 'fCountShownSourced' oldfetch safeBranch"
+	fRunTest  equal  1  "PATH='${scratchRoot}/oldgit:${PATH}' 'fCountShownSourced' local safeBranch"
+
+	####
 	#### The arrow starting the second line is one a Mac has a font for, there
 	fEcho; fEcho ">>> TESTSECTION: Arrow"; fEcho
 
@@ -286,16 +324,16 @@ fMain_Test(){
 	fRunTest  equal  1  "LC_ALL=C.UTF-8 X9PS1_STYLE=powerline 'fCountShownSourced' outside dayNow"
 
 	####
-	#### Processes per prompt: none outside a git working tree, and just the two git calls inside one
+	#### Processes per prompt: none outside a git working tree, and just the two git calls and a subshell for them inside one
 	fEcho; fEcho ">>> TESTSECTION: Processes per prompt"; fEcho
 
 	if strace -f -qq -o /dev/null true >/dev/null 2>&1; then
 		fRunTest  equal  0  "'fCountProcs' outside"
 		fRunTest  equal  0  "TERM=xterm X9PS1_STYLE= PATH='${fontYes}' 'fCountProcs' outside"  ## The font check runs once per shell
-		fRunTest  equal  2  "'fCountProcs' tracked/sub/deeper"
+		fRunTest  equal  3  "'fCountProcs' tracked/sub/deeper"
 		if [[ "${testBash}" == "${BASH}" ]]; then
 			fRunTest  equal  1  "'fCountProcs' outside oneliner"  ## The new bash alone
-			fRunTest  equal  3  "'fCountProcs' tracked/sub/deeper oneliner"
+			fRunTest  equal  4  "'fCountProcs' tracked/sub/deeper oneliner"
 		fi
 	else
 		fEcho "strace can't run here, so the process counts were skipped."
@@ -411,3 +449,4 @@ fEntryPoint | fPipe_LogAndShowPartialOutput
 ##		- 20261006 JC: Sourced form, finding the repository, and processes per prompt. X9PS1_TEST_BASH runs it all under another bash.
 ##		- 20261007 JC: The arrow on macOS.
 ##		- 20261222 JC: The font check.
+##		- 20261223 JC: Downloaded repositories, and one more process inside a working tree.
