@@ -163,30 +163,62 @@ function fX9ps1Git_FullPath() {
 	printf -v "${1}" '%s' "${full}"
 }
 
-## Git opens each file the config names while it's reading the config, so these are looked at before any git call. Fails if one isn't a plain file on this computer, or if an included file has an include of its own.
-function fX9ps1Git_CheckFiles() {
-	local file=""  text=""  list=""  line=""  path=""  || return 1
-	local -i status=0  began=SECONDS  || return 1
-	for file in "${common}/config" "${gitDir}/config.worktree"; do
-		fX9ps1Git_ReadFile text "${file}" || return 1
-		case "${text}" in *\[[Ii][Nn][Cc][Ll][Uu][Dd][Ee]*) ;; *) continue ;; esac
-		## A line break in a value could hide part of a path below. Without its pairs of backslashes, a \n in the text is one.
-		case "${text//\\\\/}" in *\\n*) return 1 ;; esac
-		## It's told of no repository, or it would read this one's config on its own, includes and all.
-		status=0
-		list="$(GIT_DIR=/dev/null exec git --no-pager config -f "${file}" --no-includes --get-regexp '^include' 2>/dev/null)" || status=$?
-		if ((status == 1)); then continue; fi
-		if ((status)); then return 1; fi
-		while IFS= read -r line; do
-			case "${line}" in "include.path "*|includeif.*".path "*) line="${line#*.path }" ;; *) return 1 ;; esac
-			## A condition can have '.path ' in it too
-			case "${line}" in *".path "*) return 1 ;; esac
-			fX9ps1Git_FullPath path "${line}" "${file%/*}" || return 1
-			fX9ps1Git_ReadFile text "${path}" || return 1
-			case "${text}" in *\[[Ii][Nn][Cc][Ll][Uu][Dd][Ee]*) return 1 ;; esac
-			if ((SECONDS - began > 1)); then isLate=1; return 1; fi
-		done <<< "${list}" || return 1
+## Can git read file $1, a config, without going to a server? Each new git acts on more of the settings, some as soon as it reads them, so this goes by what a value looks like and not by a list of names. The path of a server has 2 slashes in a row, whatever is put in front of it. $2 is 1 for an included file, which can't have an include of its own.
+## Fails too if a line or a value is over 4096 characters. Bash can take minutes to cut up a very long one.
+function fX9ps1Git_CheckConfig() {
+	local text=""  item=""  name=""  path=""  || return 1
+	local -a lines=()  || return 1
+	local -i isPlain=1  || return 1
+	fX9ps1Git_ReadFile text "${1}" || return 1
+	set -f
+	local IFS=$'\n'  || return 1
+	# shellcheck disable=2206  ## Splitting it is the point. A here-string would need a temp file.
+	lines=(${text})
+	IFS=$' \t\n'
+	if ((! ${#lines[@]})); then return 0; fi
+	## Most have nothing to look into, and then it doesn't take a process. The slashes can also be split up, by quotes or a backslash.
+	for item in "${lines[@]}"; do
+		if ((${#item} > 4096)); then return 1; fi
+		case "${item}" in
+			*\\*|*/[\"?]*|*\[[Ii][Nn][Cc][Ll][Uu][Dd][Ee]*)  isPlain=0 ;;
+			$'\turl = '*)  ;;
+			*//*)  isPlain=0 ;;
+		esac
 	done
+	if ((SECONDS - began > 1)); then isLate=1; return 1; fi
+	if ((isPlain)); then return 0; fi
+	## Git takes the quotes out. It's told of no repository, or it would read this one's config on its own, includes and all.
+	while IFS= read -r -d '' item; do
+		if [[ "${item}" == "whole" ]]; then return 0; fi
+		if ((${#item} > 4096)); then return 1; fi
+		if ((SECONDS - began > 1)); then isLate=1; return 1; fi
+		name="${item%%$'\n'*}"
+		item="${item:${#name}}"
+		case "${name}" in
+			include.path|includeif.*.path)
+				if [[ "${2:-}" == "1" ]]; then return 1; fi
+				## The one about a remote's address only compares it
+				case "${name}" in includeif.hasconfig:*) ;; *[/\\][/\\?]*) return 1 ;; esac
+				fX9ps1Git_FullPath path "${item#?}" "${1%/*}" || return 1
+				fX9ps1Git_CheckConfig "${path}" 1 || return 1
+				continue ;;
+			## Only for a fetch, or only text
+			*.url|*.pushurl|branch.*|alias.*)  continue ;;
+			## These change how git reads the rest, so not even a web address
+			extensions.*)  ;;
+			*)  case "${item}" in $'\n'http://*|$'\n'https://*|$'\n'ssh://*|$'\n'git://*) item="${item#*://}" ;; esac ;;
+		esac
+		case "${item}" in *[/\\][/\\?]*) return 1 ;; esac
+	done < <(GIT_DIR=/dev/null command git --no-pager config -z -f "${1}" --no-includes --list 2>/dev/null && printf 'whole\0')
+	return 1
+}
+
+## Looks at each file git would open on its own, before any git call that knows of the repository. Fails if there's something in one that git shouldn't see.
+function fX9ps1Git_CheckFiles() {
+	local file=""  text=""  line=""  path=""  || return 1
+	local -i began=SECONDS  || return 1
+	fX9ps1Git_CheckConfig "${common}/config" || return 1
+	fX9ps1Git_CheckConfig "${gitDir}/config.worktree" || return 1
 	## Folders with more of the repository's objects
 	file="${common}/objects/info/alternates"
 	fX9ps1Git_ReadFile text "${file}" || return 1
@@ -246,7 +278,7 @@ function fX9ps1Git_GoToTop() {
 
 ## Fills gitRemotes with the settings that name a remote, and gitArgs with options that keep 'git status' from running any command the repository's own config names. Fails if there's one that can't be turned off.
 function fX9ps1Git_ReadConfig() {
-	local keys='^(filter\.|include|lfs\.(storage$|extension\.)|core\.(bare|excludesfile|attributesfile)$|extensions\.partialclone$|branch\..*\.remote$|remote\..*\.(url|promisor|partialclonefilter)$|x9ps1\.end$)'  tab=$'\t'  nl=$'\n'  || return 1
+	local keys='^(filter\.|lfs\.(storage$|extension\.)|core\.bare$|extensions\.partialclone$|branch\..*\.remote$|remote\..*\.(url|promisor|partialclonefilter)$|x9ps1\.end$)'  tab=$'\t'  nl=$'\n'  || return 1
 	local text=""  line=""  scope=""  name=""  var=""  end=""  || return 1
 	local plain="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._/+-"  || return 1
 	local -a how=(-d "")  lines=()  || return 1
@@ -307,15 +339,6 @@ function fX9ps1Git_ReadConfig() {
 				## About 50 filters, since too many won't fit in one command
 				if ((${#gitArgs[@]} > 300)); then return 1; fi
 				gitArgs+=(-c "filter.${name}.clean=" -c "filter.${name}.process=" -c "filter.${name}.required=false") ;;
-			"include.path "*|includeif.*".path "*)
-				case "${scope}" in system|global|command) continue ;; esac
-				## A condition can have '.path ' in it too, so everything after the first one gets checked.
-				fX9ps1Git_IsLocalPath "${line#*.path }" || return 1 ;;
-			core.excludesfile*|core.attributesfile*)
-				case "${scope}" in system|global|command) continue ;; esac
-				name="${line#core.*file}"
-				name="${name# }"
-				if [[ -n "${name}" ]]; then fX9ps1Git_IsLocalPath "${name}" || return 1; fi ;;
 			core.bare|"core.bare "*)
 				case "${scope}" in system|global|command) continue ;; esac
 				case "${line#core.bare }" in [Ff]alse|FALSE|[Nn]o|NO|[Oo]ff|OFF|0|"") ;; *) isBare=1 ;; esac ;;
@@ -358,7 +381,7 @@ function fX9ps1Git_ReadStatus() {
 		left=$((5 + began - SECONDS))
 	done < <(exec git "${gitArgs[@]}" status --porcelain=v2 --branch --ignore-submodules=dirty 2>/dev/null)
 	if ((isCommitted && SECONDS - began > 4)); then kill -9 "${!}" 2>/dev/null; isLate=1; return 1; fi
-	[[ -n "${gitBranch}" ]]
+	[[ -n "${gitBranch}" && "${#gitBranch}" -le 4096 ]]
 }
 
 ## Everything that needs git. Prints "shown" and then a line each for the branch, whether it's all committed, how far ahead of its upstream and how far behind, and the remote's address. Without an upstream the 2 counts are empty. If git took too long it's "late" and the folder. Either can have "noscopes" before it.

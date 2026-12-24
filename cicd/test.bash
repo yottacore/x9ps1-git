@@ -225,7 +225,7 @@ fMain_Test(){
 
 	local -r safeBranch="safebranch"
 	local repoName=""
-	for repoName in halfletter server nested local pipe oldfetch; do fMakeRepo "${repoName}" "${safeBranch}" "far"; done
+	for repoName in halfletter server nested local pipe oldfetch optional longline ordinary; do fMakeRepo "${repoName}" "${safeBranch}" "far"; done
 	printf '[remote "origin"]\n\turl = "\x95\\\\$(touch PWNED)"\n' > "${scratchRoot}/halfletter/.git/more"
 	git -C "${scratchRoot}/halfletter" config --unset remote.origin.url
 	git -C "${scratchRoot}/halfletter" config include.path more
@@ -234,6 +234,11 @@ fMain_Test(){
 	git -C "${scratchRoot}/nested" config -f .git/more include.path //server.invalid/share/x
 	git -C "${scratchRoot}/local" config include.path more
 	touch "${scratchRoot}/local/.git/more"
+	git -C "${scratchRoot}/optional" config core.hooksPath ":(optional)//server.invalid/share/x"
+	{ printf '[remote "far"]\n\turl = '; head -c 1000000 /dev/zero | tr '\0' a; echo; } >> "${scratchRoot}/longline/.git/config"
+	git -C "${scratchRoot}/ordinary" config remote.origin.url https://example.invalid/a.git
+	git -C "${scratchRoot}/ordinary" config remote.origin.pushurl ssh://git@example.invalid/a.git
+	git -C "${scratchRoot}/ordinary" config core.sshCommand 'ssh -i C:\Users\me\key'
 	mkfifo "${scratchRoot}/pipe/.gitignore"
 	git -C "${scratchRoot}/oldfetch" config remote.far.promisor true
 	mkdir "${scratchRoot}/oldgit"
@@ -246,6 +251,9 @@ fMain_Test(){
 	fi
 	fRunTest  equal  0  "'fCountShownSourced' server safeBranch"
 	fRunTest  equal  0  "'fCountShownSourced' nested safeBranch"
+	fRunTest  equal  0  "'fCountShownSourced' optional safeBranch"
+	fRunTest  equal  0  "'fCountShownSourced' longline safeBranch"
+	fRunTest  equal  1  "'fCountShownSourced' ordinary safeBranch"
 	fRunTest  equal  1  "'fCountShownSourced' local safeBranch"
 	fRunTest  equal  0  "'fCountShownSourced' pipe safeBranch"
 	fRunTest  equal  0  "PATH='${scratchRoot}/oldgit:${PATH}' 'fCountShownSourced' oldfetch safeBranch"

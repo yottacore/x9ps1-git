@@ -36,7 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- The script can be sourced from `.bashrc`, with `PROMPT_COMMAND='fX9ps1Git_SetPs1'`. Outside a git working tree the prompt then starts no process, where it used to start five, and inside one it starts a subshell that runs git twice, where it started thirteen processes. Where the repository's config includes another file, git runs once more. The old one-liner still works, at one new bash per prompt.
+- The script can be sourced from `.bashrc`, with `PROMPT_COMMAND='fX9ps1Git_SetPs1'`. Outside a git working tree the prompt then starts no process, where it used to start five, and inside one it starts a subshell that runs git twice, where it started thirteen processes. Where the repository's config includes another file, or has a value such as a Windows path, git runs once more. The old one-liner still works, at one new bash per prompt.
 
 - A directory is checked for a `.git` above it before git is asked anything. A `.git` file counts, as in a linked worktree, and so does `GIT_DIR`. A symlink on the way up still asks git, since git goes by the real path.
 
@@ -50,7 +50,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - In a double-byte locale such as GBK, a remote's address or a folder's name could run a command.
 
-- Git could look for a file on a server that a downloaded repository's config names. Now there's no git part for one, and none if an included file has an include of its own.
+- Git could look for a file on a server that a downloaded repository's config names. Now there's no git part if any setting in it could be a server's path, other than the address of a remote or a submodule. There's none if an included file has an include of its own either.
+
+- A very long line in a repository's config kept the prompt busy for minutes. Over 4,096 characters there's no git part now.
 
 - A named pipe in a downloaded repository kept the prompt from coming up. Git gets 2 seconds for the config and 5 for the status, and after that the repository isn't asked again for a minute.
 
