@@ -209,7 +209,7 @@ function fX9ps1Git_CheckConfig() {
 			*)  case "${item}" in $'\n'http://*|$'\n'https://*|$'\n'ssh://*|$'\n'git://*) item="${item#*://}" ;; esac ;;
 		esac
 		case "${item}" in *[/\\][/\\?]*) return 1 ;; esac
-	done < <(GIT_DIR=/dev/null command git --no-pager config -z -f "${1}" --no-includes --list 2>/dev/null && printf 'whole\0')
+	done < <(GIT_DIR=/dev/null command git --no-pager config -z -f - --no-includes --list < "${1}" 2>/dev/null && printf 'whole\0')
 	return 1
 }
 
@@ -240,7 +240,8 @@ function fX9ps1Git_GoToTop() {
 	local last=""  line=""  || return 1
 	## Only 'git config' heeds GIT_CONFIG. The next 2 keep a partial clone from fetching what it lacks, with a command its config can name.
 	## The trace shows which repository git took. The C locale keeps it in English. In any other one, a Mac's git leaves a filter out of the list when its name isn't valid text, and runs it anyway.
-	unset GIT_CONFIG GIT_TRACE GIT_TRACE2 && export GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL=none GIT_TRACE_SETUP=1 LC_ALL=C || return 1
+	## Git Bash rewrites what looks like a path in an argument, and without the last one, the /dev/null in the command for Git LFS turns into another command. So no git here can have an argument that needs it, such as a folder that starts with /c/.
+	unset GIT_CONFIG GIT_TRACE GIT_TRACE2 && export GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL=none GIT_TRACE_SETUP=1 LC_ALL=C MSYS2_ARG_CONV_EXCL="*" || return 1
 	if [[ -n "${GIT_DIR:-}" ]]; then
 		case "${GIT_DIR}" in /*|[A-Za-z]:*) ;; *) GIT_DIR="${PWD}/${GIT_DIR}" ;; esac
 		CDPATH="" builtin cd -P "${GIT_WORK_TREE:-.}" >/dev/null 2>&1 || return 1

@@ -261,6 +261,16 @@ fMain_Test(){
 	fRunTest  equal  0  "'fCountShownSourced' longline safeBranch"
 	fRunTest  equal  1  "'fCountShownSourced' ordinary safeBranch"
 	fRunTest  equal  1  "'fCountShownSourced' local safeBranch"
+	## Git Bash rewrites a path in an argument unless it's told not to, so no git call can have one that needs it. This git writes down what's wrong.
+	fMakeRepo rewrite "${safeBranch}" "far"
+	git -C "${scratchRoot}/rewrite" config core.sshCommand 'ssh -i C:\Users\me\key'
+	git -C "${scratchRoot}/rewrite" worktree add -q -b "${safeBranch}2" "${scratchRoot}/rewritelinked"
+	mkdir "${scratchRoot}/fussygit"
+	printf '#!/bin/bash\nif [[ "${MSYS2_ARG_CONV_EXCL:-}" != "*" ]]; then echo rewritten; fi >> %q\nfor arg; do if [[ "${arg}" == /* ]]; then echo "${arg}"; fi; done >> %q\nexec %q "$@"\n' "${scratchRoot}/fussygit/wrong" "${scratchRoot}/fussygit/wrong" "$(command -v git)" > "${scratchRoot}/fussygit/git"
+	chmod +x "${scratchRoot}/fussygit/git"
+	fRunTest  equal  1  "PATH='${scratchRoot}/fussygit:${PATH}' 'fCountShownSourced' rewrite safeBranch"
+	fRunTest  equal  1  "PATH='${scratchRoot}/fussygit:${PATH}' 'fCountShownSourced' rewritelinked safeBranch"
+	fRunTest  equal  0  "wc -l < '${scratchRoot}/fussygit/wrong'"
 	fRunTest  equal  0  "'fCountShownSourced' lfsserver safeBranch"
 	fRunTest  equal  1  "'fCountShownSourced' lfslocal safeBranch"
 	fRunTest  equal  0  "'fCountShownSourced' pipe safeBranch"

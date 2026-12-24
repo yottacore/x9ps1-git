@@ -48,6 +48,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - With a git from before 2.45, changing to the folder of a downloaded partial clone could run a command that its config sets as a credential helper. In a partial clone, such a git isn't asked for the status any more.
 
+- In Git Bash, changing to the folder of a downloaded repository with Git LFS files could run a program in it. Git LFS didn't run there either, so its files could show as changed.
+
 - In a double-byte locale such as GBK, a remote's address or a folder's name could run a command.
 
 - Git could look for a file on a server that a downloaded repository's config names. Now there's no git part if any setting in it could be a server's path, other than the address of a remote or a submodule. There's none if an included file has an include of its own either. The same goes for a `.lfsconfig`, which Git LFS has git read.
