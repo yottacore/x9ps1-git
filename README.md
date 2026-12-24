@@ -126,6 +126,6 @@ PROMPT_COMMAND='fX9ps1Git_SetPs1'
 echo -e "\nsource x9ps1-git\nPROMPT_COMMAND='fX9ps1Git_SetPs1'\n" | tee -a ~/.bashrc
 ~~~
 
-Sourcing it only defines a few `fX9ps1Git_*` functions. Outside a git working tree the prompt starts no process at all, and inside one it runs git twice. The font check runs once per shell, at the first prompt.
+Sourcing it only defines a few `fX9ps1Git_*` functions. Outside a git working tree the prompt starts no process at all, and inside one it runs git twice, or 3 times when the repository's config has an include or a backslash. The font check runs once per shell, at the first prompt.
 
 The older one-liner, ``PROMPT_COMMAND='PS1=`x9ps1-git`'``, still works. It starts a new bash for every prompt though.
